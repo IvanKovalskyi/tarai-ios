@@ -8,6 +8,19 @@ struct InterpretationRequest: Encodable, Sendable {
         let card: String
         let reversed: Bool
         let meaning: String
+        /// The same position, card and meaning in the UI language. Used by demo mode only;
+        /// not sent to the server, which gets English and answers in the question's language.
+        var local: Local? = nil
+
+        struct Local: Sendable {
+            let position: String
+            let card: String
+            let meaning: String
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case position, positionMeaning, card, reversed, meaning
+        }
     }
 
     let appUserID: String
@@ -32,7 +45,12 @@ struct InterpretationRequest: Encodable, Sendable {
                 positionMeaning: position.meaning.value(for: .en),
                 card: card.name.value(for: .en),
                 reversed: drawnCard.isReversed,
-                meaning: card.meaning(isReversed: drawnCard.isReversed, language: .en)
+                meaning: card.meaning(isReversed: drawnCard.isReversed, language: .en),
+                local: CardInfo.Local(
+                    position: position.title.value(for: language),
+                    card: card.name.value(for: language),
+                    meaning: card.meaning(isReversed: drawnCard.isReversed, language: language)
+                )
             )
         }
     }
@@ -150,7 +168,10 @@ struct DemoInterpretationService: InterpretationService {
             : "Demo mode: the server isn't connected yet, so this reading is put together from the basic card meanings.")
         for card in request.cards {
             let reversedNote = card.reversed ? (isUkrainian ? " (перевернута)" : " (reversed)") : ""
-            parts.append("\(card.position): \(card.card)\(reversedNote). \(card.meaning)")
+            let position = card.local?.position ?? card.position
+            let name = card.local?.card ?? card.card
+            let meaning = card.local?.meaning ?? card.meaning
+            parts.append("\(position): \(name)\(reversedNote). \(meaning)")
         }
         return parts.joined(separator: "\n\n")
     }

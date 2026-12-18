@@ -31,6 +31,13 @@ struct NewReadingView: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
+        .toolbar {
+            // The keyboard covers the "Make a reading" button; give it a way out.
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { questionFocused = false }
+            }
+        }
         .navigationTitle("New reading")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showPaywall) {
@@ -66,7 +73,10 @@ struct NewReadingView: View {
                 .foregroundStyle(Theme.paleGold)
             ForEach(Deck.bundled.readingSpreads) { spread in
                 SpreadRow(spread: spread, isSelected: spread.id == selectedSpreadID)
-                    .onTapGesture { selectedSpreadID = spread.id }
+                    .onTapGesture {
+                        selectedSpreadID = spread.id
+                        questionFocused = false
+                    }
             }
         }
     }

@@ -82,6 +82,29 @@ final class ReadingSessionTests: XCTestCase {
         let text = DemoInterpretationService.compose(request)
         for card in request.cards { XCTAssertTrue(text.contains(card.card)) }
     }
+
+    func testDemoReadingIsInTheUILanguage() throws {
+        let spread = Deck.bundled.spread(id: "three")!
+        let drawn = Deck.bundled.draw(count: 3)
+        let request = InterpretationRequest(appUserID: "u", question: "", spread: spread, drawn: drawn, deck: .bundled, language: .uk)
+        let text = DemoInterpretationService.compose(request)
+        for drawnCard in drawn {
+            let card = try XCTUnwrap(Deck.bundled.card(id: drawnCard.cardID))
+            XCTAssertTrue(text.contains(card.name.value(for: .uk)), "missing \(card.name.uk)")
+            XCTAssertFalse(text.contains(card.name.value(for: .en) + "."), "English name in Ukrainian reading")
+        }
+        XCTAssertTrue(text.contains(spread.positions[0].title.value(for: .uk)))
+    }
+
+    func testServerPayloadStaysEnglishAndHasNoLocalFields() throws {
+        let spread = Deck.bundled.spread(id: "three")!
+        let drawn = Deck.bundled.draw(count: 3)
+        let request = InterpretationRequest(appUserID: "u", question: "q", spread: spread, drawn: drawn, deck: .bundled, language: .uk)
+        let json = try XCTUnwrap(String(data: JSONEncoder().encode(request), encoding: .utf8))
+        XCTAssertFalse(json.contains("local"))
+        let card = try XCTUnwrap(Deck.bundled.card(id: drawn[0].cardID))
+        XCTAssertTrue(json.contains(card.name.value(for: .en)))
+    }
 }
 
 @MainActor

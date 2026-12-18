@@ -70,6 +70,8 @@ struct OnboardingView: View {
                     }
                 }
         }
+        // Keep the toggle clear of the page indicator dots.
+        .padding(.bottom, 56)
     }
 }
 
@@ -90,11 +92,14 @@ private struct OnboardingPage: View {
                     .font(.system(size: 64, weight: .light))
                     .foregroundStyle(Theme.gold)
                     .frame(height: 120)
+                    .accessibilityHidden(true)
             }
             Text(title)
                 .font(Theme.title())
                 .foregroundStyle(Theme.paleGold)
                 .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, 24)
             Text(text)
                 .font(.body)
                 .foregroundStyle(Theme.secondaryText)
