@@ -22,3 +22,5 @@ __pycache__/
 
 # QA build output
 runs/*/build/
+runs/*/build.log
+runs/*/evidence/*.mp4

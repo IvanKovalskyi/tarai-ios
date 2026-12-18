@@ -220,20 +220,26 @@ struct SpreadLayoutView: View {
     var body: some View {
         let count = session.drawn.count
         let columns = count == 10 ? 5 : min(count, 3)
-        let grid = Array(repeating: GridItem(.flexible(), spacing: 10), count: max(columns, 1))
+        let grid = Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: max(columns, 1))
         LazyVGrid(columns: grid, spacing: 14) {
             ForEach(session.drawn) { drawn in
                 if let card = session.card(for: drawn) {
                     VStack(spacing: 6) {
-                        CardView(card: card, isReversed: drawn.isReversed, isFaceUp: session.isRevealed(drawn))
+                        CardView(card: card, isReversed: drawn.isReversed, isFaceUp: session.isRevealed(drawn),
+                                 positionTitle: session.position(for: drawn)?.title.value())
                             .onTapGesture { onTap(drawn) }
                             .accessibilityAddTraits(.isButton)
                         if let position = session.position(for: drawn) {
                             Text(position.title.value())
                                 .font(.caption2)
                                 .foregroundStyle(Theme.secondaryText)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
+                                .multilineTextAlignment(.center)
+                                // Long Ukrainian titles ("Недавнє минуле") don't fit one line in a
+                                // five-column row; wrap instead of truncating.
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.9)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityHidden(true)
                         }
                     }
                     .transition(.asymmetric(insertion: .scale(scale: 0.6).combined(with: .opacity), removal: .opacity))

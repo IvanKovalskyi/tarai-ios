@@ -24,7 +24,7 @@ final class FirstReadingUITests: XCTestCase {
 
         app.buttons["Make a reading"].tap()
 
-        let faceDown = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Face-down card"))
+        let faceDown = app.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH %@", "Face-down card"))
         XCTAssertTrue(faceDown.firstMatch.waitForExistence(timeout: 10))
         for _ in 0..<3 {
             let card = faceDown.firstMatch

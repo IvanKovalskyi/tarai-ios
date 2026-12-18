@@ -5,6 +5,8 @@ struct CardView: View {
     let card: Card
     let isReversed: Bool
     let isFaceUp: Bool
+    /// Spread position, read out by VoiceOver so face-down cards can be told apart.
+    var positionTitle: String? = nil
 
     var body: some View {
         ZStack {
@@ -23,9 +25,15 @@ struct CardView: View {
     }
 
     private var accessibilityText: Text {
-        guard isFaceUp else { return Text("Face-down card") }
-        let name = card.name.value()
-        return isReversed ? Text("\(name), reversed") : Text(name)
+        let cardText: Text
+        if isFaceUp {
+            let name = card.name.value()
+            cardText = isReversed ? Text("\(name), reversed") : Text(name)
+        } else {
+            cardText = Text("Face-down card")
+        }
+        guard let positionTitle else { return cardText }
+        return Text(verbatim: positionTitle + ", ") + cardText
     }
 }
 
@@ -43,6 +51,9 @@ struct CardFace: View {
                     .stroke(Theme.gold.opacity(0.5), lineWidth: 1)
             )
             .shadow(color: .black.opacity(0.5), radius: 8, y: 4)
+            // Decorative: card names are always shown as text nearby, and VoiceOver
+            // would otherwise read the asset name ("CardBack", "major-17").
+            .accessibilityHidden(true)
     }
 }
 
