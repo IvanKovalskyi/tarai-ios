@@ -19,3 +19,6 @@ backend/supabase/.branches/
 # Python / OS
 __pycache__/
 .DS_Store
+
+# QA build output
+runs/*/build/
