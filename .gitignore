@@ -1,0 +1,21 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+.swiftpm/
+*.ipa
+*.dSYM.zip
+
+# Secrets: copy ios/Config.example.plist to ios/Tarai/Config.plist
+ios/Tarai/Config.plist
+.env
+.env.*
+supabase/.temp/
+backend/supabase/.temp/
+backend/supabase/.branches/
+
+# Python / OS
+__pycache__/
+.DS_Store
