@@ -1,0 +1,77 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(AppState.self) private var appState
+    @Environment(PurchaseService.self) private var purchases
+    @State private var showPaywall = false
+
+    var body: some View {
+        @Bindable var appState = appState
+        ZStack {
+            StarfieldBackground()
+            Form {
+                Section("Subscription") {
+                    if purchases.isSubscribed {
+                        Label("Subscription active", systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(Theme.gold)
+                    } else {
+                        Button("Get full readings") { showPaywall = true }
+                    }
+                    Button("Restore purchases") { Task { await purchases.restore() } }
+                    if purchases.isSimulated && purchases.isSubscribed {
+                        Button("Reset test subscription", role: .destructive) {
+                            purchases.resetSimulatedSubscription()
+                        }
+                    }
+                }
+                .listRowBackground(Theme.surface)
+
+                Section("Atmosphere") {
+                    Toggle("Shuffle sound", isOn: $appState.soundEnabled)
+                    Toggle("Background music", isOn: $appState.musicEnabled)
+                        .onChange(of: appState.musicEnabled) { _, enabled in
+                            SoundService.shared.setMusic(enabled: enabled)
+                        }
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    Toggle("Morning reminder", isOn: $appState.dailyReminderEnabled)
+                        .onChange(of: appState.dailyReminderEnabled) { _, enabled in
+                            Task {
+                                if enabled {
+                                    let granted = await NotificationService.enableDailyReminder()
+                                    if !granted { appState.dailyReminderEnabled = false }
+                                } else {
+                                    NotificationService.disableDailyReminder()
+                                }
+                            }
+                        }
+                } header: {
+                    Text("Card of the day")
+                } footer: {
+                    Text("A gentle reminder at 9:00 that your card is waiting.")
+                }
+                .listRowBackground(Theme.surface)
+
+                Section("About") {
+                    Link("Privacy policy", destination: LegalLinks.privacy)
+                    Link("Terms of use", destination: LegalLinks.terms)
+                    Text("Readings are for entertainment and self-reflection. They are not medical, legal or financial advice.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondaryText)
+                    Text("Card images: Rider-Waite-Smith deck (1909), public domain.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondaryText)
+                }
+                .listRowBackground(Theme.surface)
+            }
+            .scrollContentBackground(.hidden)
+        }
+        .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showPaywall) {
+            PaywallView { showPaywall = false }
+        }
+    }
+}

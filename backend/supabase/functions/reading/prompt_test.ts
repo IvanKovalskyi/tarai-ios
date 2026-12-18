@@ -1,0 +1,36 @@
+import { assert, assertEquals } from "jsr:@std/assert@1";
+import { userMessage, validate } from "./prompt.ts";
+
+const valid = {
+  appUserID: "user-1",
+  language: "uk",
+  question: "Чи варто змінити роботу?",
+  spread: "Three Cards",
+  cards: [
+    { position: "Past", positionMeaning: "What led here", card: "The Tower", reversed: true, meaning: "Avoided upheaval." },
+  ],
+};
+
+Deno.test("accepts a well-formed request", () => {
+  assert(validate(valid));
+});
+
+Deno.test("rejects oversized or malformed requests", () => {
+  assertEquals(validate({ ...valid, question: "x".repeat(501) }), null);
+  assertEquals(validate({ ...valid, cards: [] }), null);
+  assertEquals(validate({ ...valid, appUserID: "" }), null);
+  assertEquals(validate({ ...valid, cards: [{ ...valid.cards[0], reversed: "yes" }] }), null);
+  assertEquals(validate(null), null);
+});
+
+Deno.test("user message lists every card and the question", () => {
+  const text = userMessage(validate(valid)!);
+  assert(text.includes("The Tower, reversed"));
+  assert(text.includes("Чи варто змінити роботу?"));
+  assert(text.includes("App language: uk"));
+});
+
+Deno.test("no question is described explicitly", () => {
+  const text = userMessage({ ...valid, question: "" });
+  assert(text.includes("no question"));
+});

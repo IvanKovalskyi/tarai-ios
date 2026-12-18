@@ -1,0 +1,297 @@
+import SwiftData
+import SwiftUI
+
+/// The ritual and the result on one screen: shuffle, deal face down, tap each card to turn it,
+/// then the meaning of every card and the AI reading of the whole spread, streamed in.
+struct ReadingView: View {
+    let request: ReadingRequest
+    let onDone: () -> Void
+
+    @Environment(AppState.self) private var appState
+    @Environment(PurchaseService.self) private var purchases
+    @Environment(\.interpreter) private var interpreter
+    @Environment(\.modelContext) private var modelContext
+    @State private var session: ReadingSession?
+    @State private var didSave = false
+    @State private var showPaywall = false
+    @State private var flipCount = 0
+
+    var body: some View {
+        ZStack {
+            StarfieldBackground()
+            if let session {
+                content(session)
+            }
+        }
+        .navigationTitle(session?.spread.name.value() ?? "")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { await startIfNeeded() }
+        .onDisappear { session?.cancel() }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView { showPaywall = false }
+        }
+    }
+
+    @ViewBuilder
+    private func content(_ session: ReadingSession) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 24) {
+                    if !session.question.isEmpty {
+                        Text("“\(session.question)”")
+                            .font(Theme.title(20))
+                            .italic()
+                            .foregroundStyle(Theme.paleGold)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
+                    }
+
+                    if session.phase == .shuffling {
+                        ShuffleAnimationView()
+                            .frame(height: 260)
+                    } else {
+                        SpreadLayoutView(session: session) { drawn in
+                            guard !session.isRevealed(drawn) else { return }
+                            flipCount += 1
+                            withAnimation { session.reveal(drawn) }
+                        }
+                        .sensoryFeedback(.impact(weight: .medium), trigger: flipCount)
+                        .padding(.horizontal, 16)
+
+                        if !session.allRevealed {
+                            VStack(spacing: 12) {
+                                Text("Tap each card to turn it over")
+                                    .font(.footnote)
+                                    .foregroundStyle(Theme.secondaryText)
+                                if session.drawn.count > 3 {
+                                    Button("Reveal all") {
+                                        flipCount += 1
+                                        withAnimation { session.revealAll() }
+                                    }
+                                    .font(.footnote.weight(.semibold))
+                                }
+                            }
+                        }
+                    }
+
+                    if session.allRevealed {
+                        resultSection(session)
+                            .id("result")
+                            .transition(.opacity)
+                    }
+                }
+                .padding(.vertical, 24)
+            }
+            .onChange(of: session.allRevealed) { _, revealed in
+                guard revealed else { return }
+                withAnimation(.easeInOut.delay(0.6)) { proxy.scrollTo("result", anchor: .top) }
+            }
+            .onChange(of: session.phase) { _, phase in
+                handle(phase, session: session)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func resultSection(_ session: ReadingSession) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ForEach(session.drawn) { drawn in
+                if let card = session.card(for: drawn), let position = session.position(for: drawn) {
+                    CardMeaningRow(card: card, drawn: drawn, position: position)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 12) {
+                Label("Reading", systemImage: "sparkles")
+                    .font(.headline)
+                    .foregroundStyle(Theme.paleGold)
+                interpretationBody(session)
+            }
+            .panel()
+
+            if session.phase == .finished {
+                Button("Done", action: onDone)
+                    .buttonStyle(OutlineButtonStyle())
+            }
+
+            Text("For entertainment and reflection. Not medical, legal or financial advice.")
+                .font(.caption2)
+                .foregroundStyle(Theme.secondaryText)
+                .frame(maxWidth: .infinity)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    @ViewBuilder
+    private func interpretationBody(_ session: ReadingSession) -> some View {
+        switch session.phase {
+        case .failed(let error):
+            ErrorMessageView(error: error) {
+                showPaywall = true
+            }
+        default:
+            if session.visibleInterpretation.isEmpty {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("The cards are speaking…")
+                        .foregroundStyle(Theme.secondaryText)
+                }
+            } else {
+                Text(session.visibleInterpretation)
+                    .foregroundStyle(Theme.text)
+                    .lineSpacing(4)
+                    .textSelection(.enabled)
+                    .animation(.easeIn(duration: 0.2), value: session.visibleInterpretation)
+            }
+        }
+    }
+
+    private func startIfNeeded() async {
+        guard session == nil, let spread = Deck.bundled.spread(id: request.spreadID) else { return }
+        let newSession = ReadingSession(spread: spread, question: request.question)
+        session = newSession
+        SoundService.shared.playShuffle(enabled: appState.soundEnabled)
+        try? await Task.sleep(for: .seconds(1.6))
+        withAnimation(.spring(response: 0.6, dampingFraction: 0.85)) {
+            newSession.begin(service: interpreter, appUserID: purchases.appUserID)
+        }
+    }
+
+    private func handle(_ phase: ReadingSession.Phase, session: ReadingSession) {
+        switch phase {
+        case .finished:
+            if !purchases.isSubscribed { appState.hasUsedFreeReading = true }
+            save(session)
+        case .failed(.subscriptionRequired):
+            // The server is the source of truth: the free reading is gone.
+            appState.hasUsedFreeReading = true
+        default:
+            break
+        }
+    }
+
+    private func save(_ session: ReadingSession) {
+        guard !didSave else { return }
+        didSave = true
+        modelContext.insert(SavedReading(
+            question: session.question,
+            spreadID: session.spread.id,
+            cards: session.drawn,
+            interpretation: session.bufferedText.trimmingCharacters(in: .whitespacesAndNewlines),
+            language: .current
+        ))
+        try? modelContext.save()
+    }
+}
+
+/// A card's thumbnail, position and short bundled meaning, shown under the spread.
+struct CardMeaningRow: View {
+    let card: Card
+    let drawn: DrawnCard
+    let position: Spread.Position
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            CardFace(imageName: card.imageName)
+                .rotationEffect(.degrees(drawn.isReversed ? 180 : 0))
+                .frame(width: 56)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(position.title.value())
+                    .font(.caption.weight(.semibold))
+                    .textCase(.uppercase)
+                    .foregroundStyle(Theme.gold)
+                (drawn.isReversed ? Text("\(card.name.value()), reversed") : Text(card.name.value()))
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.text)
+                Text(card.meaning(isReversed: drawn.isReversed))
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// Lays the cards out by spread size: a row for up to three, rows of three, or two rows of five.
+struct SpreadLayoutView: View {
+    let session: ReadingSession
+    let onTap: (DrawnCard) -> Void
+
+    var body: some View {
+        let count = session.drawn.count
+        let columns = count == 10 ? 5 : min(count, 3)
+        let grid = Array(repeating: GridItem(.flexible(), spacing: 10), count: max(columns, 1))
+        LazyVGrid(columns: grid, spacing: 14) {
+            ForEach(session.drawn) { drawn in
+                if let card = session.card(for: drawn) {
+                    VStack(spacing: 6) {
+                        CardView(card: card, isReversed: drawn.isReversed, isFaceUp: session.isRevealed(drawn))
+                            .onTapGesture { onTap(drawn) }
+                            .accessibilityAddTraits(.isButton)
+                        if let position = session.position(for: drawn) {
+                            Text(position.title.value())
+                                .font(.caption2)
+                                .foregroundStyle(Theme.secondaryText)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                        }
+                    }
+                    .transition(.asymmetric(insertion: .scale(scale: 0.6).combined(with: .opacity), removal: .opacity))
+                }
+            }
+        }
+        .frame(maxWidth: count == 1 ? 180 : .infinity)
+    }
+}
+
+/// A small stack of card backs that riffles while the deck is shuffled.
+struct ShuffleAnimationView: View {
+    @State private var phase = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<5, id: \.self) { index in
+                CardFace(imageName: "CardBack")
+                    .frame(height: 200)
+                    .rotationEffect(.degrees(phase ? Double(index - 2) * 8 : 0))
+                    .offset(x: phase ? CGFloat(index - 2) * 22 : 0, y: phase ? CGFloat(abs(index - 2)) * 6 : 0)
+                    .animation(
+                        .easeInOut(duration: 0.35).repeatForever(autoreverses: true).delay(Double(index) * 0.05),
+                        value: phase
+                    )
+            }
+        }
+        .onAppear { phase = true }
+        .accessibilityLabel("Shuffling the deck")
+    }
+}
+
+/// Explains why the AI reading didn't arrive and what to do next.
+struct ErrorMessageView: View {
+    let error: InterpretationError
+    let onSubscribe: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(message)
+                .foregroundStyle(Theme.text)
+            if error == .subscriptionRequired {
+                Button("See subscription", action: onSubscribe)
+                    .buttonStyle(GoldButtonStyle())
+            }
+        }
+    }
+
+    private var message: LocalizedStringKey {
+        switch error {
+        case .subscriptionRequired:
+            "Your free reading is used. Subscribe to get full AI readings."
+        case .dailyLimitReached:
+            "You've reached today's limit of readings. The cards will be ready again tomorrow."
+        case .declined:
+            "The cards can't answer this question. Try asking it in a different way."
+        case .server, .network:
+            "The reading couldn't be loaded. Check your connection; the card meanings above are still yours."
+        }
+    }
+}
