@@ -29,13 +29,10 @@ struct InterpretationRequest: Encodable, Sendable {
     let question: String
     let spread: String
     let cards: [CardInfo]
-    /// "neutral", "feminine" or "masculine": the grammatical gender the reading uses.
-    let addressForm: String
 
     init(appUserID: String, question: String, spread: Spread, drawn: [DrawnCard], deck: Deck,
-         language: AppLanguage = .current, addressForm: AddressForm = .neutral) {
+         language: AppLanguage = .current) {
         self.appUserID = appUserID
-        self.addressForm = addressForm.rawValue
         self.language = language.rawValue
         self.question = question.trimmingCharacters(in: .whitespacesAndNewlines)
         self.spread = spread.name.value(for: .en)

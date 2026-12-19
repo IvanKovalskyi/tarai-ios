@@ -26,27 +26,6 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Theme.surface)
 
-                Section {
-                    // The label sits on its own line above a segmented control, so the row keeps one
-                    // height whichever option is picked (Ivan, 19.12: it jumped between 1 and 2 lines).
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Address me")
-                        Picker("Address me", selection: $appState.addressForm) {
-                            ForEach(AddressForm.allCases, id: \.self) { form in
-                                Text(form.title).tag(form)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .labelsHidden()
-                    }
-                    .padding(.vertical, 4)
-                } header: {
-                    Text("Readings")
-                } footer: {
-                    Text("How the cards speak to you in Ukrainian, where words change with gender.")
-                }
-                .listRowBackground(Theme.surface)
-
                 Section("Atmosphere") {
                     Toggle("Card sounds", isOn: $appState.soundEnabled)
                     Toggle("Background music", isOn: $appState.musicEnabled)

@@ -789,66 +789,6 @@
     },
     "“%@”": {
       "shouldTranslate": false
-    },
-    "Address me": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Звертатися до мене"
-          }
-        }
-      }
-    },
-    "Readings": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тлумачення"
-          }
-        }
-      }
-    },
-    "Neutral": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нейтрально"
-          }
-        }
-      }
-    },
-    "Feminine": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Жіночий рід"
-          }
-        }
-      }
-    },
-    "Masculine": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Чоловічий рід"
-          }
-        }
-      }
-    },
-    "How the cards speak to you in Ukrainian, where words change with gender.": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Як карти звертаються до вас українською, де слова змінюються за родом."
-          }
-        }
-      }
     }
   },
   "version": "1.0"

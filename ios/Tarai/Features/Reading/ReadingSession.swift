@@ -60,12 +60,12 @@ final class ReadingSession {
     func isRevealed(_ drawnCard: DrawnCard) -> Bool { revealed.contains(drawnCard.positionIndex) }
 
     /// Starts the AI request and ends the shuffle.
-    func begin(service: InterpretationService, appUserID: String, addressForm: AddressForm = .neutral) {
+    func begin(service: InterpretationService, appUserID: String) {
         guard streamTask == nil else { return }
         phase = .revealing
         updatePhaseAfterReveal()
         let request = InterpretationRequest(appUserID: appUserID, question: question, spread: spread,
-                                            drawn: drawn, deck: deck, addressForm: addressForm)
+                                            drawn: drawn, deck: deck)
         streamTask = Task { [weak self] in
             do {
                 for try await chunk in service.interpret(request) {

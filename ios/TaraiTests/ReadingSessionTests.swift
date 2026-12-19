@@ -105,15 +105,6 @@ final class ReadingSessionTests: XCTestCase {
         let card = try XCTUnwrap(Deck.bundled.card(id: drawn[0].cardID))
         XCTAssertTrue(json.contains(card.name.value(for: .en)))
     }
-
-    func testAddressFormIsSentAndDefaultsToNeutral() throws {
-        let spread = Deck.bundled.spread(id: "three")!
-        let drawn = Deck.bundled.draw(count: 3)
-        let neutral = InterpretationRequest(appUserID: "u", question: "q", spread: spread, drawn: drawn, deck: .bundled)
-        XCTAssertTrue(try XCTUnwrap(String(data: JSONEncoder().encode(neutral), encoding: .utf8)).contains(#""addressForm":"neutral""#))
-        let feminine = InterpretationRequest(appUserID: "u", question: "q", spread: spread, drawn: drawn, deck: .bundled, addressForm: .feminine)
-        XCTAssertTrue(try XCTUnwrap(String(data: JSONEncoder().encode(feminine), encoding: .utf8)).contains(#""addressForm":"feminine""#))
-    }
 }
 
 @MainActor
@@ -121,14 +112,6 @@ final class AppStateTests: XCTestCase {
     private func makeState() -> AppState {
         let defaults = UserDefaults(suiteName: "AppStateTests-\(UUID().uuidString)")!
         return AppState(defaults: defaults)
-    }
-
-    func testAddressFormDefaultsToNeutralAndPersists() {
-        let defaults = UserDefaults(suiteName: "AppStateTests-\(UUID().uuidString)")!
-        let state = AppState(defaults: defaults)
-        XCTAssertEqual(state.addressForm, .neutral)
-        state.addressForm = .masculine
-        XCTAssertEqual(AppState(defaults: defaults).addressForm, .masculine)
     }
 
     func testFirstReadingIsFreeThenNeedsSubscription() {

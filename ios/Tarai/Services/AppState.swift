@@ -23,11 +23,6 @@ final class AppState {
         didSet { defaults.set(soundEnabled, forKey: Keys.sound) }
     }
 
-    /// How readings address the person (grammatical gender in Ukrainian).
-    var addressForm: AddressForm {
-        didSet { defaults.set(addressForm.rawValue, forKey: Keys.addressForm) }
-    }
-
     var musicEnabled: Bool {
         didSet { defaults.set(musicEnabled, forKey: Keys.music) }
     }
@@ -93,7 +88,6 @@ final class AppState {
         hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
         hasUsedFreeReading = defaults.bool(forKey: Keys.freeReading)
         soundEnabled = defaults.object(forKey: Keys.sound) as? Bool ?? true
-        addressForm = defaults.string(forKey: Keys.addressForm).flatMap(AddressForm.init(rawValue:)) ?? .neutral
         musicEnabled = defaults.object(forKey: Keys.music) as? Bool ?? false
         dailyReminderEnabled = defaults.bool(forKey: Keys.reminder)
         revealedCardOfDayDate = defaults.object(forKey: Keys.dayRevealed) as? Date
@@ -121,7 +115,6 @@ final class AppState {
         static let onboarding = "hasCompletedOnboarding"
         static let freeReading = "hasUsedFreeReading"
         static let sound = "soundEnabled"
-        static let addressForm = "addressForm"
         static let music = "musicEnabled"
         static let reminder = "dailyReminderEnabled"
         static let dayRevealed = "revealedCardOfDayDate"
