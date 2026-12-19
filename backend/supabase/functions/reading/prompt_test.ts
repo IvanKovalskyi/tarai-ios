@@ -41,17 +41,17 @@ Deno.test("the cards speak in the first person plural", () => {
   assert(!SYSTEM_PROMPT.includes("You are the reader"));
 });
 
-Deno.test("address form: sent value is used, missing means neutral, odd values are rejected", () => {
+Deno.test("address form from older builds is still accepted but not used", () => {
   assert(validate({ ...valid, addressForm: "feminine" }));
   assert(validate(valid));
   assertEquals(validate({ ...valid, addressForm: "other" }), null);
-  assert(userMessage({ ...valid, addressForm: "masculine" } as never).includes("Address the person: masculine"));
-  assert(userMessage(valid as never).includes("Address the person: neutral"));
+  assert(!userMessage({ ...valid, addressForm: "masculine" } as never).includes("masculine"));
 });
 
-Deno.test("the prompt explains each address form with rewrites for neutral", () => {
-  for (const form of ['"feminine"', '"masculine"', '"neutral"']) assert(SYSTEM_PROMPT.includes(form));
-  assert(SYSTEM_PROMPT.includes("у тебе є впевненість"));
+Deno.test("Ukrainian readings use the polite, gender-free «ви»", () => {
+  assert(SYSTEM_PROMPT.includes('address the person politely as "ви"'));
+  assert(SYSTEM_PROMPT.includes('never "ти"'));
+  assert(!SYSTEM_PROMPT.includes("feminine"));
 });
 
 Deno.test("the reading answers the question and stays in character", () => {
