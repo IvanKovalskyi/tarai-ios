@@ -25,26 +25,34 @@ struct HomeView: View {
     @Namespace private var transitions
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private func homeContent(cardFills: Bool) -> some View {
+        VStack(spacing: 20) {
+            header
+            CardOfTheDayView()
+                .frame(maxHeight: cardFills ? .infinity : nil)
+            Button("New reading") { path.append(.newReading) }
+                .buttonStyle(GoldButtonStyle())
+                .zoomSource("newReading", in: transitions)
+                .padding(.horizontal, 24)
+                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frame in
+                    appState.homeButtonFrame = frame
+                }
+        }
+        .padding(.top, 8)
+        .padding(.bottom, 24)
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             ZStack {
                 StarfieldBackground()
                 // No scrolling (Ivan, 19.12): everything fits one screen. The card shrinks to make
                 // room for its meaning once it is turned over, and the button stays at the bottom.
-                VStack(spacing: 20) {
-                    header
-                    CardOfTheDayView()
-                        .frame(maxHeight: .infinity)
-                    Button("New reading") { path.append(.newReading) }
-                        .buttonStyle(GoldButtonStyle())
-                        .zoomSource("newReading", in: transitions)
-                        .padding(.horizontal, 24)
-                        .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frame in
-                            appState.homeButtonFrame = frame
-                        }
+                // If it can't fit without cutting the meaning (small phones, large text), it scrolls instead.
+                ViewThatFits(in: .vertical) {
+                    homeContent(cardFills: true)
+                    ScrollView { homeContent(cardFills: false) }
                 }
-                .padding(.top, 8)
-                .padding(.bottom, 24)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

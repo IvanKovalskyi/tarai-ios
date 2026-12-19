@@ -71,9 +71,9 @@ struct NewReadingView: View {
     }
 
     private var spaceUnderButton: CGFloat {
-        let minimum: CGFloat = 44
-        guard let home = appState.homeButtonFrame, usableBottom > 0 else { return minimum }
-        return max(minimum, usableBottom - home.maxY)
+        // Home not measured yet (first launch straight from onboarding): a comfortable default.
+        guard let home = appState.homeButtonFrame, usableBottom > 0 else { return 44 }
+        return max(16, usableBottom - home.maxY)
     }
 
     private var questionSection: some View {
