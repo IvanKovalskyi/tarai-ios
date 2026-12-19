@@ -5,7 +5,7 @@
 
 Pure standard library (no numpy); macOS `afconvert` turns the WAVs into AAC.
 - shuffle: a riffle of cards, about 1.3 s
-- flip:    one card turned over, a short swish and a soft tap
+- flip:    one card turned over, a short swish and a soft tap (the original, kept by Ivan)
 - ambient: a calm 48 s pad with sparse bells, built to loop seamlessly
 - chime:   a calm, slow swell of soft bells for moving between screens
 """
@@ -117,18 +117,19 @@ def make_shuffle(rate=44100):
 
 
 def make_flip(rate=44100):
-    """A soft airy swish as the card turns, then one glassy bell instead of a tap."""
+    # Ivan, 19.12: the original flip sound is back (the bell version was tried and dropped).
     rng = random.Random(5)
-    n = int(rate * 0.9)
+    n = int(rate * 0.34)
     flt = Filter(rate)
-    out = [0.0] * n
-    for i in range(int(rate * 0.26)):
+    out = []
+    for i in range(n):
         t = i / rate
-        sweep = 900 + 2600 * math.sin(math.pi * min(1, t / 0.26))
-        env = math.sin(math.pi * t / 0.26) ** 2
-        out[i] += flt.run(rng.uniform(-1, 1), 400, sweep) * env * 0.35
-    mix_into(out, soft_bell(rate, 783.99, 0.75, 0.16, attack=0.03), int(0.16 * rate))
-    mix_into(out, soft_bell(rate, 1174.66, 0.6, 0.06, attack=0.05), int(0.2 * rate))
+        # Swish: the filter opens as the card turns, then the card lands.
+        sweep = 1800 + 5200 * math.sin(math.pi * min(1, t / 0.22))
+        env = math.sin(math.pi * min(1, t / 0.22)) ** 1.5 if t < 0.22 else 0.0
+        out.append(flt.run(rng.uniform(-1, 1), 500, sweep) * env * 0.6)
+    tap = riffle_burst(rate, 0.08, 3000, rng)
+    mix_into(out, tap, int(0.2 * rate), 0.9)
     return out
 
 
