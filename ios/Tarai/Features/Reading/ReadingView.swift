@@ -151,7 +151,7 @@ struct ReadingView: View {
             let resumed = ReadingSession(spread: spread, question: pending.question, drawn: pending.drawn,
                                          revealed: pending.revealed)
             session = resumed
-            resumed.begin(service: interpreter, appUserID: purchases.appUserID)
+            resumed.begin(service: interpreter, appUserID: purchases.appUserID, addressForm: appState.addressForm)
             return
         }
         let newSession = ReadingSession(spread: spread, question: request.question)
@@ -159,7 +159,7 @@ struct ReadingView: View {
         SoundService.shared.playShuffle(enabled: appState.soundEnabled)
         try? await Task.sleep(for: .seconds(1.6))
         withAnimation(.spring(response: 0.6, dampingFraction: 0.85)) {
-            newSession.begin(service: interpreter, appUserID: purchases.appUserID)
+            newSession.begin(service: interpreter, appUserID: purchases.appUserID, addressForm: appState.addressForm)
         }
         // The cards are dealt and the request is sent: the free reading counts from here, as on
         // the server, and the reading is kept until it finishes.
