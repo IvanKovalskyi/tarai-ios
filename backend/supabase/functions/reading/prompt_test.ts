@@ -37,7 +37,7 @@ Deno.test("no question is described explicitly", () => {
 
 Deno.test("the cards speak in the first person plural", () => {
   assert(SYSTEM_PROMPT.includes('"we"'));
-  assert(SYSTEM_PROMPT.includes("ми не можемо тобі обіцяти"));
+  assert(SYSTEM_PROMPT.includes("ми бачимо"));
   assert(!SYSTEM_PROMPT.includes("You are the reader"));
 });
 
@@ -52,4 +52,10 @@ Deno.test("address form: sent value is used, missing means neutral, odd values a
 Deno.test("the prompt explains each address form with rewrites for neutral", () => {
   for (const form of ['"feminine"', '"masculine"', '"neutral"']) assert(SYSTEM_PROMPT.includes(form));
   assert(SYSTEM_PROMPT.includes("у тебе є впевненість"));
+});
+
+Deno.test("the reading answers the question and stays in character", () => {
+  assert(SYSTEM_PROMPT.includes("Answer the question itself"));
+  assert(SYSTEM_PROMPT.includes("Never step out of it"));
+  assert(SYSTEM_PROMPT.includes("Lifeline Ukraine"));
 });
