@@ -564,12 +564,12 @@
         }
       }
     },
-    "Tarai": {
+    "TARAI": {
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tarai"
+            "value": "TARAI"
           }
         }
       }

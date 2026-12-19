@@ -64,7 +64,7 @@ struct HomeView: View {
 
     private var header: some View {
         VStack(spacing: 6) {
-            Text("Tarai")
+            Text("TARAI")
                 .font(Theme.title(40))
                 .foregroundStyle(Theme.paleGold)
             Text("Ask, and turn the cards")

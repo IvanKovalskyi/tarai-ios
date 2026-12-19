@@ -2,7 +2,7 @@
 
 _Last updated: 19 December 2026_
 
-Tarai is a tarot app made by Ivan Kovalskyi. This policy explains what happens to your data.
+TARAI is a tarot app made by Ivan Kovalskyi. This policy explains what happens to your data.
 
 ## What stays on your phone
 
@@ -28,7 +28,7 @@ The morning reminder is a local notification scheduled on your phone. No data is
 
 ## Children
 
-Tarai is not directed at children under 13.
+TARAI is not directed at children under 13.
 
 ## Contact
 
