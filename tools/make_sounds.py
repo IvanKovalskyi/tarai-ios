@@ -78,41 +78,22 @@ def mix_into(buffer, sound, start, gain=1.0):
             buffer[j] += s * gain
 
 
-def soft_bell(rate, freq, length, gain, attack=0.06):
-    """A glassy bell that fades in instead of striking: two slightly detuned sines and a soft
-    overtone with a long exponential tail."""
-    n = int(rate * length)
-    out = []
-    for i in range(n):
-        t = i / rate
-        env = min(1, t / attack) ** 2 * math.exp(-t * 3.2)
-        s = math.sin(TAU * freq * t) + 0.6 * math.sin(TAU * (freq + 0.9) * t)
-        s += 0.15 * math.sin(TAU * freq * 2.0 * t) * math.exp(-t * 5)
-        out.append(s * env * gain)
-    return out
-
-
 def make_shuffle(rate=44100):
-    """Ivan, 19.12: quieter and more magical. Soft, dull card riffles (no crisp slaps) under a
-    drift of glassy bells from the A minor pentatonic."""
+    # Ivan, 19.12: the original shuffle is back (the bell version was tried and dropped).
     rng = random.Random(11)
-    total = [0.0] * int(rate * 1.9)
-    t = 0.05
+    total = [0.0] * int(rate * 1.35)
+    # Two riffles of quick card slaps that speed up and then settle, like a bridge shuffle.
+    t = 0.02
     for riffle in range(2):
-        gap = 0.06
-        for k in range(14):
-            burst = riffle_burst(rate, rng.uniform(0.04, 0.07), rng.uniform(1600, 2600), rng)
-            mix_into(total, burst, int(t * rate), rng.uniform(0.25, 0.45))
-            t += gap * rng.uniform(0.8, 1.15)
-            gap = max(0.028, gap * 0.9)
-        mix_into(total, riffle_burst(rate, 0.14, 1200, rng), int(t * rate), 0.4)
-        t += 0.14
-    notes = [440.0, 523.25, 659.25, 783.99, 880.0, 659.25, 523.25]
-    for k, f in enumerate(notes):
-        mix_into(total, soft_bell(rate, f, 1.0, 0.09), int((0.08 + k * 0.17) * rate))
-    tail = int(rate * 0.4)
-    for i in range(tail):
-        total[-tail + i] *= 1 - i / tail
+        gap = 0.055
+        for k in range(16):
+            burst = riffle_burst(rate, rng.uniform(0.035, 0.06), rng.uniform(4500, 7500), rng)
+            mix_into(total, burst, int(t * rate), rng.uniform(0.55, 1.0))
+            t += gap * rng.uniform(0.75, 1.15)
+            gap = max(0.022, gap * 0.9)
+        # The deck squared up: a softer, longer thump of the stack.
+        mix_into(total, riffle_burst(rate, 0.12, 2200, rng), int(t * rate), 0.9)
+        t += 0.12
     return total
 
 

@@ -23,7 +23,7 @@ final class SoundService {
     func playShuffle(enabled: Bool) {
         guard enabled, !isMuted, let player = makePlayer(named: "shuffle") else { return }
         effectPlayer = player
-        player.volume = 0.09  // Ivan, 19.12: several cuts, then quieter and more magical
+        player.volume = 0.126  // Ivan, 19.12: original sound back at its last volume
         // The transition chime starts as the reading screen opens; let it bloom first.
         player.play(atTime: player.deviceCurrentTime + 0.45)
     }
