@@ -35,3 +35,13 @@ TC-040 окремо на чистій установці (`xcrun simctl uninstal
 - Запуск 3: 9 з 9 passed, TEST SUCCEEDED.
 
 Нестабільних тестів немає. Один запуск набору тепер триває близько 10 хв (TC-048 ~157 с).
+
+## Ретест
+
+Повний набір без `-only-testing` (схема `Tarai`, усі цілі): `xcodebuild test -project Tarai.xcodeproj -scheme Tarai -destination 'platform=iOS Simulator,name=iPhone 18 Pro'`.
+- Юніт-тести (TaraiTests): 8 тестів, 0 падінь, 569 с за звітом xcodebuild (включно з очікуванням запуску).
+- UI-тести (TaraiUITests): 9 тестів (8 ReadingFlowQATests + FirstReadingUITests), 0 падінь, 596 с.
+- Усього 17 тестів, 17 passed, 0 failed. `** TEST SUCCEEDED **`. Загальна тривалість команди 683 с (~11,4 хв).
+- Тести не змінювались.
+
+> Уточнення оркестратора (19.12): xcodebuild рахує 8 юніт-тестових класів; окремих юніт-тестів 21, усі pass (перевірено `-only-testing:TaraiTests`). Разом 21 юніт + 9 UI = 30 тестів, усі зелені.
