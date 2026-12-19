@@ -51,9 +51,9 @@ struct GoldButtonStyle: ButtonStyle {
             .background(
                 Capsule().fill(LinearGradient(colors: [Theme.paleGold, Theme.gold], startPoint: .top, endPoint: .bottom))
             )
-            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.4)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .opacity(isEnabled ? 1 : 0.4)
+            .modifier(PressEffect(isPressed: configuration.isPressed))
+            .pressHaptic(configuration.isPressed)
     }
 }
 
@@ -66,7 +66,59 @@ struct OutlineButtonStyle: ButtonStyle {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
             .overlay(Capsule().stroke(Theme.gold.opacity(0.6), lineWidth: 1))
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .contentShape(Capsule())
+            .modifier(PressEffect(isPressed: configuration.isPressed))
+            .pressHaptic(configuration.isPressed)
+    }
+}
+
+/// For tappable things that keep their own look (spread options, cards): only the press effect.
+struct PressableButtonStyle: ButtonStyle {
+    /// Off where the action already has its own haptic, like turning a card over.
+    var haptic = true
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .contentShape(Rectangle())
+            .modifier(PressEffect(isPressed: configuration.isPressed))
+            .pressHaptic(configuration.isPressed && haptic)
+    }
+}
+
+/// Shrinks and darkens while pressed, with a spring. With Reduce Motion it only darkens.
+///
+/// Inside a ScrollView a quick tap reports "pressed" only for an instant (the touch is held back
+/// until iOS knows it isn't a scroll), so the effect is held for a minimum time to stay visible.
+struct PressEffect: ViewModifier {
+    let isPressed: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
+    @State private var releaseTask: Task<Void, Never>?
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(shown && !reduceMotion ? 0.94 : 1)
+            .brightness(shown ? -0.12 : 0)
+            .animation(reduceMotion ? .easeOut(duration: 0.1) : .spring(response: 0.22, dampingFraction: 0.55),
+                       value: shown)
+            .onChange(of: isPressed) { _, pressed in
+                releaseTask?.cancel()
+                if pressed {
+                    shown = true
+                } else {
+                    releaseTask = Task {
+                        try? await Task.sleep(for: .milliseconds(140))
+                        if !Task.isCancelled { shown = false }
+                    }
+                }
+            }
+    }
+}
+
+private extension View {
+    /// A light tap felt when the press starts.
+    func pressHaptic(_ isPressed: Bool) -> some View {
+        sensoryFeedback(.impact(weight: .light, intensity: 0.7), trigger: isPressed) { _, pressed in pressed }
     }
 }
 

@@ -22,6 +22,8 @@ struct ReadingRequest: Hashable {
 struct HomeView: View {
     @Environment(AppState.self) private var appState
     @State private var path: [Route] = []
+    @Namespace private var transitions
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -33,7 +35,11 @@ struct HomeView: View {
                         CardOfTheDayView()
                         Button("New reading") { path.append(.newReading) }
                             .buttonStyle(GoldButtonStyle())
+                            .zoomSource("newReading", in: transitions)
                             .padding(.horizontal, 24)
+                            .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frame in
+                                appState.homeButtonFrame = frame
+                            }
                     }
                     .padding(.vertical, 24)
                 }
@@ -88,14 +94,18 @@ struct HomeView: View {
             NewReadingView { request in
                 path.append(.reading(request))
             }
+            .magicEntrance()
+            .zoomTransition(from: "newReading", in: transitions, enabled: !reduceMotion)
         case .reading(let request):
             ReadingView(request: request) {
                 path.removeAll()
             }
+            .magicEntrance()  // Ivan, 19.12: the chime here too, with the shuffle
         case .history:
             HistoryView { id in path.append(.savedReading(id)) }
         case .savedReading(let id):
             SavedReadingView(id: id)
+                .magicEntrance()
         case .settings:
             SettingsView()
         }
@@ -123,11 +133,12 @@ struct CardOfTheDayView: View {
                     .tracking(2)
                     .foregroundStyle(Theme.gold)
 
-                CardView(card: card, isReversed: drawn.isReversed, isFaceUp: isFaceUp)
-                    .frame(height: 300)
-                    .onTapGesture { reveal() }
-                    .sensoryFeedback(.impact(weight: .medium), trigger: flips)
-                    .accessibilityAddTraits(.isButton)
+                Button { reveal() } label: {
+                    CardView(card: card, isReversed: drawn.isReversed, isFaceUp: isFaceUp)
+                        .frame(height: 300)
+                }
+                .buttonStyle(PressableButtonStyle(haptic: false))
+                .sensoryFeedback(.impact(weight: .medium), trigger: flips)
                     .accessibilityHint(isFaceUp ? Text("") : Text("Double-tap to turn the card over"))
 
                 if isFaceUp {

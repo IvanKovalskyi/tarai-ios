@@ -207,8 +207,10 @@ final class ReadingFlowQATests: XCTestCase {
         XCTAssertFalse(interpretationVisible(app))
 
         var opened = [flip(app, label: labels[0])]
+        assertRows(app, opened)  // READ-5 (19.12): a row as soon as its card is turned
         opened.append(flip(app, label: labels[1]))
-        XCTAssertFalse(interpretationVisible(app, names: opened.map(\.name)), "Rows or interpretation before the last card")
+        assertRows(app, opened)
+        XCTAssertFalse(interpretationVisible(app), "Interpretation before the last card")
         opened.append(flip(app, label: labels[2]))
 
         assertRows(app, opened)
@@ -224,7 +226,7 @@ final class ReadingFlowQATests: XCTestCase {
         XCTAssertTrue(entry.contains("Three Cards"), entry)
     }
 
-    // TC-021: READ-6, READ-5 (n-1 cards open: no rows, no interpretation)
+    // TC-021: READ-6, READ-5 (n-1 cards open: their rows, but no interpretation)
     @MainActor
     func test_TC021_noInterpretationUntilLastOfFiveCardsIsOpen() {
         let app = launch()
@@ -236,7 +238,8 @@ final class ReadingFlowQATests: XCTestCase {
         var opened = [OpenedCard]()
         for label in labels.prefix(4) { opened.append(flip(app, label: label)) }
         Thread.sleep(forTimeInterval: 5)
-        XCTAssertFalse(interpretationVisible(app, names: opened.map(\.name)), "Rows or interpretation shown with 4 of 5 cards open")
+        assertRows(app, opened)
+        XCTAssertFalse(interpretationVisible(app), "Interpretation shown with 4 of 5 cards open")
         opened.append(flip(app, label: labels[4]))
         assertRows(app, opened)
         assertDemoReading(app)
@@ -254,7 +257,8 @@ final class ReadingFlowQATests: XCTestCase {
         for index in [2, 1] {
             opened.append(flip(app, label: labels[index]))
             Thread.sleep(forTimeInterval: 3)
-            XCTAssertFalse(interpretationVisible(app, names: opened.map(\.name)), "Rows or interpretation before all cards are open")
+            assertRows(app, opened)
+            XCTAssertFalse(interpretationVisible(app), "Interpretation before all cards are open")
         }
         opened.append(flip(app, label: labels[0]))
         assertRows(app, opened)
@@ -269,7 +273,8 @@ final class ReadingFlowQATests: XCTestCase {
         for index in [4, 0, 3, 1] {
             opened.append(flip(app, label: labels[index]))
             Thread.sleep(forTimeInterval: 2)
-            XCTAssertFalse(interpretationVisible(app, names: opened.map(\.name)), "Rows or interpretation before all cards are open")
+            assertRows(app, opened)
+            XCTAssertFalse(interpretationVisible(app), "Interpretation before all cards are open")
         }
         opened.append(flip(app, label: labels[2]))
         assertRows(app, opened)

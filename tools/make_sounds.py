@@ -7,9 +7,11 @@ Pure standard library (no numpy); macOS `afconvert` turns the WAVs into AAC.
 - shuffle: a riffle of cards, about 1.3 s
 - flip:    one card turned over, a short swish and a soft tap
 - ambient: a calm 48 s pad with sparse bells, built to loop seamlessly
+- chime:   a calm, slow swell of soft bells for moving between screens
 """
 import math
 import os
+import sys
 import random
 import struct
 import subprocess
@@ -76,37 +78,57 @@ def mix_into(buffer, sound, start, gain=1.0):
             buffer[j] += s * gain
 
 
+def soft_bell(rate, freq, length, gain, attack=0.06):
+    """A glassy bell that fades in instead of striking: two slightly detuned sines and a soft
+    overtone with a long exponential tail."""
+    n = int(rate * length)
+    out = []
+    for i in range(n):
+        t = i / rate
+        env = min(1, t / attack) ** 2 * math.exp(-t * 3.2)
+        s = math.sin(TAU * freq * t) + 0.6 * math.sin(TAU * (freq + 0.9) * t)
+        s += 0.15 * math.sin(TAU * freq * 2.0 * t) * math.exp(-t * 5)
+        out.append(s * env * gain)
+    return out
+
+
 def make_shuffle(rate=44100):
+    """Ivan, 19.12: quieter and more magical. Soft, dull card riffles (no crisp slaps) under a
+    drift of glassy bells from the A minor pentatonic."""
     rng = random.Random(11)
-    total = [0.0] * int(rate * 1.35)
-    # Two riffles of quick card slaps that speed up and then settle, like a bridge shuffle.
-    t = 0.02
+    total = [0.0] * int(rate * 1.9)
+    t = 0.05
     for riffle in range(2):
-        gap = 0.055
-        for k in range(16):
-            burst = riffle_burst(rate, rng.uniform(0.035, 0.06), rng.uniform(4500, 7500), rng)
-            mix_into(total, burst, int(t * rate), rng.uniform(0.55, 1.0))
-            t += gap * rng.uniform(0.75, 1.15)
-            gap = max(0.022, gap * 0.9)
-        # The deck squared up: a softer, longer thump of the stack.
-        mix_into(total, riffle_burst(rate, 0.12, 2200, rng), int(t * rate), 0.9)
-        t += 0.12
+        gap = 0.06
+        for k in range(14):
+            burst = riffle_burst(rate, rng.uniform(0.04, 0.07), rng.uniform(1600, 2600), rng)
+            mix_into(total, burst, int(t * rate), rng.uniform(0.25, 0.45))
+            t += gap * rng.uniform(0.8, 1.15)
+            gap = max(0.028, gap * 0.9)
+        mix_into(total, riffle_burst(rate, 0.14, 1200, rng), int(t * rate), 0.4)
+        t += 0.14
+    notes = [440.0, 523.25, 659.25, 783.99, 880.0, 659.25, 523.25]
+    for k, f in enumerate(notes):
+        mix_into(total, soft_bell(rate, f, 1.0, 0.09), int((0.08 + k * 0.17) * rate))
+    tail = int(rate * 0.4)
+    for i in range(tail):
+        total[-tail + i] *= 1 - i / tail
     return total
 
 
 def make_flip(rate=44100):
+    """A soft airy swish as the card turns, then one glassy bell instead of a tap."""
     rng = random.Random(5)
-    n = int(rate * 0.34)
+    n = int(rate * 0.9)
     flt = Filter(rate)
-    out = []
-    for i in range(n):
+    out = [0.0] * n
+    for i in range(int(rate * 0.26)):
         t = i / rate
-        # Swish: the filter opens as the card turns, then the card lands.
-        sweep = 1800 + 5200 * math.sin(math.pi * min(1, t / 0.22))
-        env = math.sin(math.pi * min(1, t / 0.22)) ** 1.5 if t < 0.22 else 0.0
-        out.append(flt.run(rng.uniform(-1, 1), 500, sweep) * env * 0.6)
-    tap = riffle_burst(rate, 0.08, 3000, rng)
-    mix_into(out, tap, int(0.2 * rate), 0.9)
+        sweep = 900 + 2600 * math.sin(math.pi * min(1, t / 0.26))
+        env = math.sin(math.pi * t / 0.26) ** 2
+        out[i] += flt.run(rng.uniform(-1, 1), 400, sweep) * env * 0.35
+    mix_into(out, soft_bell(rate, 783.99, 0.75, 0.16, attack=0.03), int(0.16 * rate))
+    mix_into(out, soft_bell(rate, 1174.66, 0.6, 0.06, attack=0.05), int(0.2 * rate))
     return out
 
 
@@ -157,13 +179,49 @@ def make_ambient(rate=22050, seconds=48):
     return out
 
 
+def make_chime(rate=44100):
+    """A calm, airy swell (about 2.4 s): soft low bells that fade in slowly over a breath of
+    filtered air, with no sharp attack. Ivan, 19.12: calm and magic, not a doorbell."""
+    rng = random.Random(9)
+    seconds = 2.4
+    n = int(rate * seconds)
+    out = [0.0] * n
+    # Slow, wide A minor colour in a low-middle register; each voice swells in over ~0.35 s.
+    for k, f in enumerate([220.0, 329.63, 440.0, 523.25, 659.25]):
+        start = int(k * 0.14 * rate)
+        phase = rng.uniform(0, TAU)
+        for i in range(n - start):
+            t = i / rate
+            attack = min(1, t / 0.35) ** 2
+            env = attack * math.exp(-t * 1.5)
+            s = math.sin(TAU * f * t + phase) + 0.18 * math.sin(TAU * f * 2.0 * t + phase) * math.exp(-t * 3)
+            # A gentle shimmer: two voices a hair apart beat slowly.
+            s += 0.5 * math.sin(TAU * (f + 0.7) * t)
+            out[start + i] += s * env * 0.07
+    # A soft breath of air that rises and falls under the bells.
+    flt = Filter(rate)
+    for i in range(n):
+        t = i / rate
+        env = math.sin(math.pi * min(1, t / 1.8)) ** 2 if t < 1.8 else 0.0
+        out[i] += flt.run(rng.uniform(-1, 1), 1500, 6000) * env * 0.025
+    # Fade the tail out fully.
+    tail = int(rate * 0.6)
+    for i in range(tail):
+        out[n - tail + i] *= 1 - i / tail
+    return out
+
+
 def main():
+    only = set(sys.argv[1:])  # e.g. `make_sounds.py chime` rebuilds one sound
     with tempfile.TemporaryDirectory() as tmp:
         for name, maker, rate, bitrate in (
             ("shuffle", make_shuffle, 44100, 96000),
             ("flip", make_flip, 44100, 96000),
             ("ambient", make_ambient, 22050, 48000),
+            ("chime", make_chime, 44100, 96000),
         ):
+            if only and name not in only:
+                continue
             wav = os.path.join(tmp, name + ".wav")
             write_wav(wav, maker(), rate)
             to_m4a(wav, name, bitrate)

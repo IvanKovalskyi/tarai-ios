@@ -23,8 +23,9 @@ final class SoundService {
     func playShuffle(enabled: Bool) {
         guard enabled, !isMuted, let player = makePlayer(named: "shuffle") else { return }
         effectPlayer = player
-        player.volume = 0.126  // Ivan, 19.12: -30%, -50%, -40% from the first 0.6
-        player.play()
+        player.volume = 0.09  // Ivan, 19.12: several cuts, then quieter and more magical
+        // The transition chime starts as the reading screen opens; let it bloom first.
+        player.play(atTime: player.deviceCurrentTime + 0.45)
     }
 
     /// Plays when a card is turned face up. Flips can follow each other quickly, so the
@@ -33,12 +34,22 @@ final class SoundService {
         guard enabled, !isMuted else { return }
         if flipPlayer == nil {
             flipPlayer = makePlayer(named: "flip")
-            flipPlayer?.volume = 0.147  // Ivan, 19.12: -30%, -50%, -40% from the first 0.7
+            flipPlayer?.volume = 0.1  // Ivan, 19.12: several cuts, then quieter and more magical
             flipPlayer?.prepareToPlay()
         }
         flipPlayer?.currentTime = 0
         flipPlayer?.play()
     }
+
+    /// A soft shimmer when moving to a main screen.
+    func playChime(enabled: Bool) {
+        guard enabled, !isMuted, let player = makePlayer(named: "chime") else { return }
+        chimePlayer = player
+        player.volume = 0.07  // Ivan, 19.12: longer and quieter, calm rather than a doorbell
+        player.play()
+    }
+
+    private var chimePlayer: AVAudioPlayer?
 
     func setMusic(enabled: Bool) {
         if enabled && !isMuted {

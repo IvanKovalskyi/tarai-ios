@@ -47,6 +47,10 @@ final class AppState {
         cardOfDayTestReroll += 1
     }
 
+    /// Where the home screen's "New reading" button is on screen (global coordinates). The New
+    /// reading screen puts its own button at the same height so it doesn't jump between screens.
+    var homeButtonFrame: CGRect?
+
     /// Set by onboarding so the home screen opens the first (free) reading straight away.
     var shouldOpenFirstReading = false
 

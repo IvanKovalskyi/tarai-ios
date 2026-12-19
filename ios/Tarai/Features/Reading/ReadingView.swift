@@ -80,6 +80,12 @@ struct ReadingView: View {
                         }
                     }
 
+                    // Each card's bundled meaning shows as soon as that card is turned over
+                    // (Ivan, 19.12). The AI reading still waits for the last card.
+                    if session.phase != .shuffling, !session.revealed.isEmpty {
+                        meaningRows(session)
+                    }
+
                     if session.allRevealed {
                         resultSection(session)
                             .id("result")
@@ -99,15 +105,23 @@ struct ReadingView: View {
         }
     }
 
+    /// Rows of the cards turned over so far, in the spread's position order.
+    private func meaningRows(_ session: ReadingSession) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ForEach(session.drawn.filter { session.isRevealed($0) }) { drawn in
+                if let card = session.card(for: drawn), let position = session.position(for: drawn) {
+                    CardMeaningRow(card: card, drawn: drawn, position: position)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+    }
+
     @ViewBuilder
     private func resultSection(_ session: ReadingSession) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            ForEach(session.drawn) { drawn in
-                if let card = session.card(for: drawn), let position = session.position(for: drawn) {
-                    CardMeaningRow(card: card, drawn: drawn, position: position)
-                }
-            }
-
             VStack(alignment: .leading, spacing: 12) {
                 Label("Reading", systemImage: "sparkles")
                     .font(.headline)
@@ -221,37 +235,59 @@ struct CardMeaningRow: View {
 struct SpreadLayoutView: View {
     let session: ReadingSession
     let onTap: (DrawnCard) -> Void
+    @State private var gridHeight: CGFloat = 0
 
     var body: some View {
         let count = session.drawn.count
         let columns = count == 10 ? 5 : min(count, 3)
-        let grid = Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: max(columns, 1))
-        LazyVGrid(columns: grid, spacing: 14) {
-            ForEach(session.drawn) { drawn in
-                if let card = session.card(for: drawn) {
-                    VStack(spacing: 6) {
-                        CardView(card: card, isReversed: drawn.isReversed, isFaceUp: session.isRevealed(drawn),
-                                 positionTitle: session.position(for: drawn)?.title.value())
-                            .onTapGesture { onTap(drawn) }
-                            .accessibilityAddTraits(.isButton)
-                        if let position = session.position(for: drawn) {
-                            Text(position.title.value())
-                                .font(.caption2)
-                                .foregroundStyle(Theme.secondaryText)
-                                .multilineTextAlignment(.center)
-                                // Long Ukrainian titles ("Недавнє минуле") don't fit one line in a
-                                // five-column row; wrap instead of truncating.
-                                .lineLimit(2)
-                                .minimumScaleFactor(0.9)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityHidden(true)
+        // Rows of equal-width cells; a short last row (the 5-card spread's 2 cards) is centered
+        // under the row above it instead of sitting at the left (Ivan, 19.12).
+        let perRow = max(columns, 1)
+        let rows = stride(from: 0, to: count, by: perRow).map { Array(session.drawn[$0..<min($0 + perRow, count)]) }
+        GeometryReader { geo in
+            let spacing: CGFloat = 10
+            let cellWidth = max(0, (geo.size.width - spacing * CGFloat(perRow - 1)) / CGFloat(perRow))
+            VStack(spacing: 14) {
+                ForEach(rows.indices, id: \.self) { index in
+                    HStack(alignment: .top, spacing: spacing) {
+                        ForEach(rows[index]) { drawn in
+                            cell(drawn).frame(width: cellWidth)
                         }
                     }
-                    .transition(.asymmetric(insertion: .scale(scale: 0.6).combined(with: .opacity), removal: .opacity))
+                    .frame(maxWidth: .infinity)
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { gridHeight = $0 }
         }
+        .frame(height: gridHeight)
         .frame(maxWidth: count == 1 ? 180 : .infinity)
+    }
+
+    @ViewBuilder
+    private func cell(_ drawn: DrawnCard) -> some View {
+        if let card = session.card(for: drawn) {
+            VStack(spacing: 6) {
+                Button { onTap(drawn) } label: {
+                    CardView(card: card, isReversed: drawn.isReversed, isFaceUp: session.isRevealed(drawn),
+                             positionTitle: session.position(for: drawn)?.title.value())
+                }
+                .buttonStyle(PressableButtonStyle(haptic: false))
+                if let position = session.position(for: drawn) {
+                    Text(position.title.value())
+                        .font(.caption2)
+                        .foregroundStyle(Theme.secondaryText)
+                        .multilineTextAlignment(.center)
+                        // Long Ukrainian titles ("Недавнє минуле") don't fit one line in a
+                        // five-column row; wrap instead of truncating.
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.9)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityHidden(true)
+                }
+            }
+            .transition(.asymmetric(insertion: .scale(scale: 0.6).combined(with: .opacity), removal: .opacity))
+        }
     }
 }
 

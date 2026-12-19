@@ -8,6 +8,11 @@ struct TaraiApp: App {
     private let interpreter: InterpretationService
 
     init() {
+        // Scroll views hold a touch back until they know it isn't a scroll, so a quick tap on a
+        // button never shows its pressed state. Deliver touches at once; scrolling still wins
+        // as soon as the finger moves.
+        UIScrollView.appearance().delaysContentTouches = false
+
         let state = AppState()
         _appState = State(initialValue: state)
         _purchases = State(initialValue: PurchaseService(installID: state.installID))

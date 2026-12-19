@@ -10,6 +10,8 @@ struct NewReadingView: View {
     @State private var selectedSpreadID = Deck.bundled.readingSpreads.first?.id ?? "three"
     @State private var showPaywall = false
     @FocusState private var questionFocused: Bool
+    /// Bottom edge of the area this screen can use (above the home indicator or the keyboard).
+    @State private var usableBottom: CGFloat = 0
 
     var body: some View {
         ZStack {
@@ -18,19 +20,13 @@ struct NewReadingView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     questionSection
                     spreadSection
-                    Button("Make a reading", action: start)
-                        .buttonStyle(GoldButtonStyle())
-                    if !purchases.isSubscribed && !appState.hasUsedFreeReading {
-                        Text("Your first reading is free.")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.secondaryText)
-                            .frame(maxWidth: .infinity)
-                    }
                 }
                 .padding(24)
             }
             .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom) { actionBar }
         }
+        .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .global).maxY }) { usableBottom = $0 }
         .toolbar {
             // The keyboard covers the "Make a reading" button; give it a way out.
             ToolbarItemGroup(placement: .keyboard) {
@@ -46,6 +42,38 @@ struct NewReadingView: View {
                 start()
             }
         }
+    }
+
+    /// The button sits exactly where the home screen's "New reading" button is, so moving between
+    /// the two screens doesn't make it jump (Ivan, 19.12). The space under it holds the free-reading note.
+    private var actionBar: some View {
+        VStack(spacing: 0) {
+            Button("Make a reading", action: start)
+                .buttonStyle(GoldButtonStyle())
+            VStack {
+                if !purchases.isSubscribed && !appState.hasUsedFreeReading {
+                    Text("Your first reading is free.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondaryText)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 10)
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(height: spaceUnderButton)
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 12)
+        .background(
+            LinearGradient(colors: [Theme.night.opacity(0), Theme.night.opacity(0.92)], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea(edges: .bottom)
+        )
+    }
+
+    private var spaceUnderButton: CGFloat {
+        let minimum: CGFloat = 44
+        guard let home = appState.homeButtonFrame, usableBottom > 0 else { return minimum }
+        return max(minimum, usableBottom - home.maxY)
     }
 
     private var questionSection: some View {
@@ -72,11 +100,14 @@ struct NewReadingView: View {
                 .font(.headline)
                 .foregroundStyle(Theme.paleGold)
             ForEach(Deck.bundled.readingSpreads) { spread in
-                SpreadRow(spread: spread, isSelected: spread.id == selectedSpreadID)
-                    .onTapGesture {
-                        selectedSpreadID = spread.id
-                        questionFocused = false
-                    }
+                Button {
+                    selectedSpreadID = spread.id
+                    questionFocused = false
+                } label: {
+                    SpreadRow(spread: spread, isSelected: spread.id == selectedSpreadID)
+                }
+                .buttonStyle(PressableButtonStyle())
+                .accessibilityAddTraits(spread.id == selectedSpreadID ? .isSelected : [])
             }
         }
     }

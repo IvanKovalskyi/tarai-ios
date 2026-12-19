@@ -43,8 +43,11 @@ struct PaywallView: View {
 
                     VStack(spacing: 10) {
                         ForEach(purchases.options) { option in
-                            OptionRow(option: option, isSelected: option.id == currentSelection)
-                                .onTapGesture { selectedID = option.id }
+                            Button { selectedID = option.id } label: {
+                                OptionRow(option: option, isSelected: option.id == currentSelection)
+                            }
+                            .buttonStyle(PressableButtonStyle())
+                            .accessibilityAddTraits(option.id == currentSelection ? .isSelected : [])
                         }
                     }
 
