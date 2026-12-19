@@ -825,7 +825,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "У жіночому роді"
+            "value": "Жіночий рід"
           }
         }
       }
@@ -835,7 +835,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "У чоловічому роді"
+            "value": "Чоловічий рід"
           }
         }
       }
