@@ -34,7 +34,7 @@ final class SoundService {
         guard enabled, !isMuted else { return }
         if flipPlayer == nil {
             flipPlayer = makePlayer(named: "flip")
-            flipPlayer?.volume = 0.074  // Ivan, 19.12: original sound back at half its last volume (0.147)
+            flipPlayer?.volume = 0.022  // Ivan, 19.12: original sound back, 0.147 -> -50% -> -70%
             flipPlayer?.prepareToPlay()
         }
         flipPlayer?.currentTime = 0
