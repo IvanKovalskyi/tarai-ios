@@ -574,12 +574,12 @@
         }
       }
     },
-    "TARAI": {
+    "TAROSHI": {
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "TARAI"
+            "value": "TAROSHI"
           }
         }
       }
