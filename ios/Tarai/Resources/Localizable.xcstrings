@@ -1,0 +1,855 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@, reversed": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, перевернута"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "shouldTranslate": false
+    },
+    "A free card every day": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовна карта щодня"
+          }
+        }
+      }
+    },
+    "A gentle reminder at 9:00 that your card is waiting.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "М'яке нагадування о 9:00, що ваша карта чекає."
+          }
+        }
+      }
+    },
+    "A written question gets a reading about it. Without one, the cards speak about your situation in general.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо написати питання, тлумачення буде саме про нього. Без питання карти говорять про вашу ситуацію загалом."
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Про застосунок"
+          }
+        }
+      }
+    },
+    "All spreads, from three cards to the Celtic Cross": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі розклади, від трьох карт до Кельтського хреста"
+          }
+        }
+      }
+    },
+    "An AI reading for your question": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШІ-тлумачення під ваше питання"
+          }
+        }
+      }
+    },
+    "App user ID": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID користувача застосунку"
+          }
+        }
+      }
+    },
+    "Ask the cards": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запитайте карти"
+          }
+        }
+      }
+    },
+    "Ask, and turn the cards": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запитайте і відкрийте карти"
+          }
+        }
+      }
+    },
+    "Atmosphere": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Атмосфера"
+          }
+        }
+      }
+    },
+    "Background music": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фонова музика"
+          }
+        }
+      }
+    },
+    "Best value": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найвигідніше"
+          }
+        }
+      }
+    },
+    "Card images: Rider-Waite-Smith deck (1909), public domain.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зображення карт: колода Райдера-Вейта-Сміт (1909), суспільне надбання."
+          }
+        }
+      }
+    },
+    "Card of the day": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Карта дня"
+          }
+        }
+      }
+    },
+    "Card sounds": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звуки карт"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрити"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Далі"
+          }
+        }
+      }
+    },
+    "Copy ID": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопіювати ID"
+          }
+        }
+      }
+    },
+    "Delete reading": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити розклад"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
+        }
+      }
+    },
+    "Double-tap to turn the card over": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Двічі торкніться, щоб перевернути карту"
+          }
+        }
+      }
+    },
+    "Each day one card waits for you on the home screen. Want a gentle reminder in the morning?": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щодня на головному екрані на вас чекає одна карта. Нагадувати вранці?"
+          }
+        }
+      }
+    },
+    "Face-down card": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Карта сорочкою догори"
+          }
+        }
+      }
+    },
+    "For entertainment and reflection. Not medical, legal or financial advice.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для розваги й роздумів. Не є медичною, юридичною чи фінансовою порадою."
+          }
+        }
+      }
+    },
+    "For reflection, not prediction": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для роздумів, а не передбачень"
+          }
+        }
+      }
+    },
+    "Get full readings": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отримати повні тлумачення"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Історія"
+          }
+        }
+      }
+    },
+    "Make a reading": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зробити розклад"
+          }
+        }
+      }
+    },
+    "Make my first reading": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зробити перший розклад"
+          }
+        }
+      }
+    },
+    "Monthly": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щомісяця"
+          }
+        }
+      }
+    },
+    "Morning reminder": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ранкове нагадування"
+          }
+        }
+      }
+    },
+    "New reading": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новий розклад"
+          }
+        }
+      }
+    },
+    "No question": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без питання"
+          }
+        }
+      }
+    },
+    "No readings yet": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розкладів ще немає"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приватність"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Політика приватності"
+          }
+        }
+      }
+    },
+    "Reading": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тлумачення"
+          }
+        }
+      }
+    },
+    "Reading not found": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розклад не знайдено"
+          }
+        }
+      }
+    },
+    "Readings are for entertainment and self-reflection. They are not medical, legal or financial advice.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тлумачення призначені для розваги й самоаналізу. Вони не є медичною, юридичною чи фінансовою порадою."
+          }
+        }
+      }
+    },
+    "Readings are for entertainment and self-reflection. They are written by AI and are not medical, legal or financial advice. Your questions and readings stay on your phone.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тлумачення призначені для розваги й самоаналізу. Їх пише ШІ, і вони не є медичною, юридичною чи фінансовою порадою. Ваші питання й розклади лишаються на телефоні."
+          }
+        }
+      }
+    },
+    "Reset card of the day": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скинути карту дня"
+          }
+        }
+      }
+    },
+    "Reset test subscription": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скинути тестову підписку"
+          }
+        }
+      }
+    },
+    "Restore purchases": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відновити покупки"
+          }
+        }
+      }
+    },
+    "Reveal all": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити всі"
+          }
+        }
+      }
+    },
+    "Reversed": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевернута"
+          }
+        }
+      }
+    },
+    "See subscription": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглянути підписку"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування"
+          }
+        }
+      }
+    },
+    "Shuffling the deck": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тасуємо колоду"
+          }
+        }
+      }
+    },
+    "Spread": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розклад"
+          }
+        }
+      }
+    },
+    "Subscribe": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оформити підписку"
+          }
+        }
+      }
+    },
+    "Subscription": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підписка"
+          }
+        }
+      }
+    },
+    "Subscription active": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підписка активна"
+          }
+        }
+      }
+    },
+    "Subscriptions renew automatically until cancelled in your App Store settings.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підписка поновлюється автоматично, доки ви не скасуєте її в налаштуваннях App Store."
+          }
+        }
+      }
+    },
+    "Take a moment and turn it over.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знайдіть хвилинку і переверніть її."
+          }
+        }
+      }
+    },
+    "Tap each card to turn it over": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торкніться кожної карти, щоб перевернути її"
+          }
+        }
+      }
+    },
+    "Tap the card to turn it over": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торкніться карти, щоб перевернути її"
+          }
+        }
+      }
+    },
+    "TAROSHI": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TAROSHI"
+          }
+        }
+      }
+    },
+    "Terms": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умови"
+          }
+        }
+      }
+    },
+    "Terms of use": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Умови користування"
+          }
+        }
+      }
+    },
+    "Test builds only. Add this ID to DEV_PREMIUM_USER_IDS on the server to get subscriber readings before RevenueCat is set up.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише в тестових збірках. Додайте цей ID у DEV_PREMIUM_USER_IDS на сервері, щоб отримувати тлумачення як підписник, поки RevenueCat не налаштований."
+          }
+        }
+      }
+    },
+    "Test mode: no real payment is made.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестовий режим: реальна оплата не списується."
+          }
+        }
+      }
+    },
+    "Testing": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестування"
+          }
+        }
+      }
+    },
+    "The cards are speaking…": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Карти говорять…"
+          }
+        }
+      }
+    },
+    "The cards can't answer this question. Try asking it in a different way.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Карти не можуть відповісти на це питання. Спробуйте сформулювати його інакше."
+          }
+        }
+      }
+    },
+    "The reading couldn't be loaded. Check your connection; the card meanings above are still yours.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося завантажити тлумачення. Перевірте з'єднання; значення карт вище лишаються з вами."
+          }
+        }
+      }
+    },
+    "Think of a question or type it in, choose a spread and turn the cards over one by one. Then read what they say about your question.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подумайте про питання або напишіть його, оберіть розклад і відкривайте карти одну за одною. Потім прочитайте, що вони кажуть про ваше питання."
+          }
+        }
+      }
+    },
+    "Type it here or just hold it in your mind": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напишіть тут або просто тримайте в думках"
+          }
+        }
+      }
+    },
+    "Unlock full readings": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрийте повні тлумачення"
+          }
+        }
+      }
+    },
+    "Up to 10 readings a day": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 10 розкладів на день"
+          }
+        }
+      }
+    },
+    "Yearly": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щороку"
+          }
+        }
+      }
+    },
+    "You've reached today's limit of readings. The cards will be ready again tomorrow.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви вичерпали сьогоднішній ліміт розкладів. Завтра карти знову будуть готові."
+          }
+        }
+      }
+    },
+    "Your card of the day is waiting": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваша карта дня чекає"
+          }
+        }
+      }
+    },
+    "Your first reading is free.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перший розклад безкоштовний."
+          }
+        }
+      }
+    },
+    "Your free reading is used. Subscribe to get full AI readings.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовний розклад використано. Оформіть підписку, щоб отримувати повні ШІ-тлумачення."
+          }
+        }
+      }
+    },
+    "Your history stays private on your phone": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Історія лишається приватною на вашому телефоні"
+          }
+        }
+      }
+    },
+    "Your question": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваше питання"
+          }
+        }
+      }
+    },
+    "Your readings will appear here. They are stored only on this phone.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тут з'являться ваші розклади. Вони зберігаються лише на цьому телефоні."
+          }
+        }
+      }
+    },
+    "·": {
+      "shouldTranslate": false
+    },
+    "“%@”": {
+      "shouldTranslate": false
+    },
+    "Address me": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звертатися до мене"
+          }
+        }
+      }
+    },
+    "Readings": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тлумачення"
+          }
+        }
+      }
+    },
+    "Neutral": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нейтрально"
+          }
+        }
+      }
+    },
+    "Feminine": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жіночий рід"
+          }
+        }
+      }
+    },
+    "Masculine": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чоловічий рід"
+          }
+        }
+      }
+    },
+    "How the cards speak to you in Ukrainian, where words change with gender.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Як карти звертаються до вас українською, де слова змінюються за родом."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -8,7 +8,7 @@ Built with SwiftUI (iOS 17+), SwiftData, RevenueCat and a single Supabase Edge F
 
 - **Card of the day**: one free card per day, same card all day, optional morning reminder (local notification).
 - **Spreads**: three cards, five cards and the Celtic Cross, each with named positions.
-- **The ritual**: shuffle animation, cards dealt face down, tap to flip each one in 3D with haptics. Every card can land upright or reversed (50/50).
+- **The ritual**: shuffle animation, cards dealt face down, tap to flip each one in 3D with haptics. Every card can land upright or reversed (15% chance of reversed).
 - **AI reading**: the request starts while you're still turning cards, so the text is usually ready when the last card flips. It streams word by word.
 - **Subscription**: first reading free, then one subscription (monthly or yearly) with a fair-use limit of 10 readings a day.
 - **Private history**: readings are stored only on the device with SwiftData. The server keeps nothing but an anonymous usage counter.

@@ -1,0 +1,246 @@
+{
+ "spreads": [
+  {
+   "id": "day",
+   "name": {
+    "en": "Card of the Day",
+    "uk": "Карта дня"
+   },
+   "summary": {
+    "en": "One card, one hint for today.",
+    "uk": "Одна карта, одна підказка на сьогодні."
+   },
+   "positions": [
+    {
+     "title": {
+      "en": "Today",
+      "uk": "Сьогодні"
+     },
+     "meaning": {
+      "en": "The energy and advice of the day",
+      "uk": "Енергія та порада дня"
+     }
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "name": {
+    "en": "Three Cards",
+    "uk": "Три карти"
+   },
+   "summary": {
+    "en": "Past, present and future of your question.",
+    "uk": "Минуле, теперішнє і майбутнє вашого питання."
+   },
+   "positions": [
+    {
+     "title": {
+      "en": "Past",
+      "uk": "Минуле"
+     },
+     "meaning": {
+      "en": "What led to the situation",
+      "uk": "Що привело до ситуації"
+     }
+    },
+    {
+     "title": {
+      "en": "Present",
+      "uk": "Теперішнє"
+     },
+     "meaning": {
+      "en": "Where you are now",
+      "uk": "Де ви зараз"
+     }
+    },
+    {
+     "title": {
+      "en": "Future",
+      "uk": "Майбутнє"
+     },
+     "meaning": {
+      "en": "Where things are heading",
+      "uk": "Куди все рухається"
+     }
+    }
+   ]
+  },
+  {
+   "id": "five",
+   "name": {
+    "en": "Five Cards",
+    "uk": "П'ять карт"
+   },
+   "summary": {
+    "en": "A deeper look: obstacle, hidden influence and advice.",
+    "uk": "Глибший погляд: перешкода, прихований вплив і порада."
+   },
+   "positions": [
+    {
+     "title": {
+      "en": "Situation",
+      "uk": "Ситуація"
+     },
+     "meaning": {
+      "en": "The heart of the matter",
+      "uk": "Суть питання"
+     }
+    },
+    {
+     "title": {
+      "en": "Obstacle",
+      "uk": "Перешкода"
+     },
+     "meaning": {
+      "en": "What stands in the way",
+      "uk": "Що заважає"
+     }
+    },
+    {
+     "title": {
+      "en": "Hidden influence",
+      "uk": "Прихований вплив"
+     },
+     "meaning": {
+      "en": "What you may not see",
+      "uk": "Чого ви можете не помічати"
+     }
+    },
+    {
+     "title": {
+      "en": "Advice",
+      "uk": "Порада"
+     },
+     "meaning": {
+      "en": "What to do",
+      "uk": "Що варто зробити"
+     }
+    },
+    {
+     "title": {
+      "en": "Likely outcome",
+      "uk": "Ймовірний результат"
+     },
+     "meaning": {
+      "en": "Where this path leads",
+      "uk": "Куди веде цей шлях"
+     }
+    }
+   ]
+  },
+  {
+   "id": "celtic",
+   "name": {
+    "en": "Celtic Cross",
+    "uk": "Кельтський хрест"
+   },
+   "summary": {
+    "en": "The classic ten-card spread for big questions.",
+    "uk": "Класичний розклад на десять карт для великих питань."
+   },
+   "positions": [
+    {
+     "title": {
+      "en": "Present",
+      "uk": "Теперішнє"
+     },
+     "meaning": {
+      "en": "The current situation",
+      "uk": "Поточна ситуація"
+     }
+    },
+    {
+     "title": {
+      "en": "Challenge",
+      "uk": "Виклик"
+     },
+     "meaning": {
+      "en": "What crosses you",
+      "uk": "Що вам перешкоджає"
+     }
+    },
+    {
+     "title": {
+      "en": "Foundation",
+      "uk": "Основа"
+     },
+     "meaning": {
+      "en": "The root of the matter",
+      "uk": "Корінь питання"
+     }
+    },
+    {
+     "title": {
+      "en": "Recent past",
+      "uk": "Недавнє минуле"
+     },
+     "meaning": {
+      "en": "What is passing away",
+      "uk": "Що відходить"
+     }
+    },
+    {
+     "title": {
+      "en": "Crown",
+      "uk": "Вінець"
+     },
+     "meaning": {
+      "en": "Your conscious goal",
+      "uk": "Ваша свідома мета"
+     }
+    },
+    {
+     "title": {
+      "en": "Near future",
+      "uk": "Найближче майбутнє"
+     },
+     "meaning": {
+      "en": "What is coming soon",
+      "uk": "Що наближається"
+     }
+    },
+    {
+     "title": {
+      "en": "Yourself",
+      "uk": "Ви"
+     },
+     "meaning": {
+      "en": "Your attitude and role",
+      "uk": "Ваше ставлення і роль"
+     }
+    },
+    {
+     "title": {
+      "en": "Environment",
+      "uk": "Оточення"
+     },
+     "meaning": {
+      "en": "People and circumstances around you",
+      "uk": "Люди й обставини довкола"
+     }
+    },
+    {
+     "title": {
+      "en": "Hopes and fears",
+      "uk": "Надії та страхи"
+     },
+     "meaning": {
+      "en": "What you hope for or dread",
+      "uk": "Чого ви прагнете або боїтеся"
+     }
+    },
+    {
+     "title": {
+      "en": "Outcome",
+      "uk": "Результат"
+     },
+     "meaning": {
+      "en": "Where it all leads",
+      "uk": "До чого все веде"
+     }
+    }
+   ]
+  }
+ ]
+}

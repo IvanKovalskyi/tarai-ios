@@ -1,0 +1,1408 @@
+{
+ "cards": [
+  {
+   "id": "major-00",
+   "arcana": "major",
+   "suit": null,
+   "rank": 0,
+   "name": {
+    "en": "The Fool",
+    "uk": "Блазень"
+   },
+   "upright": {
+    "en": "A fresh start and a leap of faith. Trust the road even if you can't see where it leads.",
+    "uk": "Новий початок і крок у невідоме. Довіртеся дорозі, навіть якщо не бачите, куди вона веде."
+   },
+   "reversed": {
+    "en": "Recklessness or fear of the first step. Look before you jump, but don't freeze.",
+    "uk": "Необачність або страх зробити перший крок. Подивіться, куди стрибаєте, але не завмирайте."
+   }
+  },
+  {
+   "id": "major-01",
+   "arcana": "major",
+   "suit": null,
+   "rank": 1,
+   "name": {
+    "en": "The Magician",
+    "uk": "Маг"
+   },
+   "upright": {
+    "en": "You already have every tool you need. Focus your will and act.",
+    "uk": "У вас уже є все потрібне. Зосередьте волю і дійте."
+   },
+   "reversed": {
+    "en": "Scattered energy or manipulation. Check whether your talents serve you or someone's tricks.",
+    "uk": "Розпорошена енергія або маніпуляції. Перевірте, чи служать ваші таланти вам, а не чиїмсь хитрощам."
+   }
+  },
+  {
+   "id": "major-02",
+   "arcana": "major",
+   "suit": null,
+   "rank": 2,
+   "name": {
+    "en": "The High Priestess",
+    "uk": "Верховна Жриця"
+   },
+   "upright": {
+    "en": "Intuition knows more than logic right now. Listen to the quiet inner voice.",
+    "uk": "Інтуїція зараз знає більше за логіку. Прислухайтеся до тихого внутрішнього голосу."
+   },
+   "reversed": {
+    "en": "You are ignoring your gut or hiding secrets from yourself. Slow down and listen inward.",
+    "uk": "Ви ігноруєте чуття або приховуєте щось від себе. Сповільніться і загляньте всередину."
+   }
+  },
+  {
+   "id": "major-03",
+   "arcana": "major",
+   "suit": null,
+   "rank": 3,
+   "name": {
+    "en": "The Empress",
+    "uk": "Імператриця"
+   },
+   "upright": {
+    "en": "Abundance, care and creativity. Something you nurture is ready to grow.",
+    "uk": "Достаток, турбота і творчість. Те, що ви плекаєте, готове рости."
+   },
+   "reversed": {
+    "en": "Neglecting yourself or smothering others. Give care without losing yourself.",
+    "uk": "Нехтування собою або надмірна опіка інших. Піклуйтеся, не втрачаючи себе."
+   }
+  },
+  {
+   "id": "major-04",
+   "arcana": "major",
+   "suit": null,
+   "rank": 4,
+   "name": {
+    "en": "The Emperor",
+    "uk": "Імператор"
+   },
+   "upright": {
+    "en": "Structure, discipline and leadership. Build firm foundations and take responsibility.",
+    "uk": "Структура, дисципліна і лідерство. Закладайте міцний фундамент і беріть відповідальність."
+   },
+   "reversed": {
+    "en": "Rigidity or a struggle for control. Strength without flexibility becomes a cage.",
+    "uk": "Жорсткість або боротьба за контроль. Сила без гнучкості перетворюється на клітку."
+   }
+  },
+  {
+   "id": "major-05",
+   "arcana": "major",
+   "suit": null,
+   "rank": 5,
+   "name": {
+    "en": "The Hierophant",
+    "uk": "Ієрофант"
+   },
+   "upright": {
+    "en": "Tradition, teachers and shared values. Proven paths and wise advice help now.",
+    "uk": "Традиції, наставники і спільні цінності. Зараз допоможуть перевірені шляхи й мудра порада."
+   },
+   "reversed": {
+    "en": "Rules that no longer fit you. It may be time to question convention and find your own way.",
+    "uk": "Правила, які вам більше не підходять. Можливо, час поставити під сумнів звичне і шукати своє."
+   }
+  },
+  {
+   "id": "major-06",
+   "arcana": "major",
+   "suit": null,
+   "rank": 6,
+   "name": {
+    "en": "The Lovers",
+    "uk": "Закохані"
+   },
+   "upright": {
+    "en": "A meaningful bond or an important choice made from the heart. Align your choice with your values.",
+    "uk": "Глибокий зв'язок або важливий вибір серцем. Узгодьте рішення зі своїми цінностями."
+   },
+   "reversed": {
+    "en": "Disharmony or a choice made against your values. Be honest about what you truly want.",
+    "uk": "Дисгармонія або вибір усупереч цінностям. Будьте чесні з собою щодо того, чого справді хочете."
+   }
+  },
+  {
+   "id": "major-07",
+   "arcana": "major",
+   "suit": null,
+   "rank": 7,
+   "name": {
+    "en": "The Chariot",
+    "uk": "Колісниця"
+   },
+   "upright": {
+    "en": "Willpower and forward motion. Take the reins and drive towards your goal.",
+    "uk": "Сила волі й рух уперед. Візьміть віжки у свої руки і рухайтеся до мети."
+   },
+   "reversed": {
+    "en": "Losing direction or pulling in two ways at once. Decide where you are going first.",
+    "uk": "Втрата напрямку або спроба їхати у два боки одночасно. Спершу вирішіть, куди прямуєте."
+   }
+  },
+  {
+   "id": "major-08",
+   "arcana": "major",
+   "suit": null,
+   "rank": 8,
+   "name": {
+    "en": "Strength",
+    "uk": "Сила"
+   },
+   "upright": {
+    "en": "Quiet courage and gentle strength. Patience and kindness tame what force cannot.",
+    "uk": "Тиха мужність і м'яка сила. Терпіння й доброта приборкують те, що не під силу натиску."
+   },
+   "reversed": {
+    "en": "Self-doubt or emotions taking over. Your strength is still there; be gentle with yourself.",
+    "uk": "Невпевненість або емоції беруть гору. Ваша сила нікуди не зникла, будьте до себе м'якшими."
+   }
+  },
+  {
+   "id": "major-09",
+   "arcana": "major",
+   "suit": null,
+   "rank": 9,
+   "name": {
+    "en": "The Hermit",
+    "uk": "Відлюдник"
+   },
+   "upright": {
+    "en": "Time for solitude and reflection. The answer is found by looking within.",
+    "uk": "Час для усамітнення і роздумів. Відповідь знайдеться, коли подивитеся всередину."
+   },
+   "reversed": {
+    "en": "Isolation that has gone too far, or avoiding reflection. Reconnect with people or with yourself.",
+    "uk": "Самотність, що затяглася, або уникання роздумів. Відновіть зв'язок з людьми чи з собою."
+   }
+  },
+  {
+   "id": "major-10",
+   "arcana": "major",
+   "suit": null,
+   "rank": 10,
+   "name": {
+    "en": "Wheel of Fortune",
+    "uk": "Колесо Фортуни"
+   },
+   "upright": {
+    "en": "Cycles turn and luck shifts. Be ready to ride the change.",
+    "uk": "Цикли змінюються, удача повертається. Будьте готові скористатися зміною."
+   },
+   "reversed": {
+    "en": "A run of bad luck or resisting change. What goes down will rise again.",
+    "uk": "Смуга невдач або опір змінам. Те, що опустилося, знову підніметься."
+   }
+  },
+  {
+   "id": "major-11",
+   "arcana": "major",
+   "suit": null,
+   "rank": 11,
+   "name": {
+    "en": "Justice",
+    "uk": "Справедливість"
+   },
+   "upright": {
+    "en": "Truth, fairness and consequences. Honest decisions bring balance.",
+    "uk": "Правда, чесність і наслідки. Чесні рішення приносять рівновагу."
+   },
+   "reversed": {
+    "en": "Unfairness or avoiding accountability. Own your part and the scales will settle.",
+    "uk": "Несправедливість або уникання відповідальності. Визнайте свою частку, і терези вирівняються."
+   }
+  },
+  {
+   "id": "major-12",
+   "arcana": "major",
+   "suit": null,
+   "rank": 12,
+   "name": {
+    "en": "The Hanged Man",
+    "uk": "Повішений"
+   },
+   "upright": {
+    "en": "A pause and a new perspective. Letting go or waiting reveals what action can't.",
+    "uk": "Пауза і новий погляд. Відпускання чи очікування відкриє те, чого не дасть поспіх."
+   },
+   "reversed": {
+    "en": "Stalling without purpose. If you are stuck, change the angle or make the sacrifice.",
+    "uk": "Зупинка без сенсу. Якщо застрягли, змініть кут зору або наважтеся чимось пожертвувати."
+   }
+  },
+  {
+   "id": "major-13",
+   "arcana": "major",
+   "suit": null,
+   "rank": 13,
+   "name": {
+    "en": "Death",
+    "uk": "Смерть"
+   },
+   "upright": {
+    "en": "An ending that clears the way for something new. Transformation, not literal death.",
+    "uk": "Завершення, що звільняє місце новому. Трансформація, а не буквальна смерть."
+   },
+   "reversed": {
+    "en": "Clinging to what is already over. Resisting the end only delays the new beginning.",
+    "uk": "Чіпляння за те, що вже минуло. Опір кінцю лише відкладає новий початок."
+   }
+  },
+  {
+   "id": "major-14",
+   "arcana": "major",
+   "suit": null,
+   "rank": 14,
+   "name": {
+    "en": "Temperance",
+    "uk": "Поміркованість"
+   },
+   "upright": {
+    "en": "Balance, patience and the middle path. Blend opposites calmly.",
+    "uk": "Рівновага, терпіння і золота середина. Спокійно поєднуйте протилежності."
+   },
+   "reversed": {
+    "en": "Excess or imbalance. Something in your life needs moderation.",
+    "uk": "Надмір або дисбаланс. Щось у житті потребує міри."
+   }
+  },
+  {
+   "id": "major-15",
+   "arcana": "major",
+   "suit": null,
+   "rank": 15,
+   "name": {
+    "en": "The Devil",
+    "uk": "Диявол"
+   },
+   "upright": {
+    "en": "Attachments, temptations or habits that bind you. Notice what holds power over you.",
+    "uk": "Прив'язаності, спокуси чи звички, що тримають вас. Помітьте, що має над вами владу."
+   },
+   "reversed": {
+    "en": "Breaking free from chains. You are reclaiming control.",
+    "uk": "Звільнення від кайданів. Ви повертаєте собі контроль."
+   }
+  },
+  {
+   "id": "major-16",
+   "arcana": "major",
+   "suit": null,
+   "rank": 16,
+   "name": {
+    "en": "The Tower",
+    "uk": "Вежа"
+   },
+   "upright": {
+    "en": "Sudden change and the collapse of what was unstable. Painful, but it frees the truth.",
+    "uk": "Раптові зміни і руйнування нестійкого. Боляче, але це звільняє правду."
+   },
+   "reversed": {
+    "en": "Avoiding a necessary upheaval, or a crisis that passes softer than feared.",
+    "uk": "Уникання неминучих змін або криза, яка минає м'якше, ніж ви боялися."
+   }
+  },
+  {
+   "id": "major-17",
+   "arcana": "major",
+   "suit": null,
+   "rank": 17,
+   "name": {
+    "en": "The Star",
+    "uk": "Зірка"
+   },
+   "upright": {
+    "en": "Hope, healing and quiet faith. Things are getting better.",
+    "uk": "Надія, зцілення і тиха віра. Усе потроху налагоджується."
+   },
+   "reversed": {
+    "en": "Lost faith or discouragement. Hope hasn't gone; look for small lights.",
+    "uk": "Втрачена віра або зневіра. Надія не зникла, шукайте маленькі вогники."
+   }
+  },
+  {
+   "id": "major-18",
+   "arcana": "major",
+   "suit": null,
+   "rank": 18,
+   "name": {
+    "en": "The Moon",
+    "uk": "Місяць"
+   },
+   "upright": {
+    "en": "Uncertainty, dreams and illusions. Not everything is as it seems; trust intuition, not fears.",
+    "uk": "Невизначеність, сни та ілюзії. Не все таке, яким здається; довіряйте інтуїції, а не страхам."
+   },
+   "reversed": {
+    "en": "Confusion is clearing and hidden things come to light.",
+    "uk": "Туман розсіюється, приховане виходить на світло."
+   }
+  },
+  {
+   "id": "major-19",
+   "arcana": "major",
+   "suit": null,
+   "rank": 19,
+   "name": {
+    "en": "The Sun",
+    "uk": "Сонце"
+   },
+   "upright": {
+    "en": "Joy, success and clarity. A bright, warm period.",
+    "uk": "Радість, успіх і ясність. Світлий і теплий період."
+   },
+   "reversed": {
+    "en": "Joy is dimmed but not gone. Let a little more light in.",
+    "uk": "Радість притьмарена, але не зникла. Впустіть трохи більше світла."
+   }
+  },
+  {
+   "id": "major-20",
+   "arcana": "major",
+   "suit": null,
+   "rank": 20,
+   "name": {
+    "en": "Judgement",
+    "uk": "Суд"
+   },
+   "upright": {
+    "en": "Awakening and a calling. Time to sum things up and rise to a new level.",
+    "uk": "Пробудження і поклик. Час підбити підсумки й піднятися на новий рівень."
+   },
+   "reversed": {
+    "en": "Self-criticism or ignoring the call. Forgive yourself and listen.",
+    "uk": "Самокритика або ігнорування поклику. Пробачте собі і прислухайтеся."
+   }
+  },
+  {
+   "id": "major-21",
+   "arcana": "major",
+   "suit": null,
+   "rank": 21,
+   "name": {
+    "en": "The World",
+    "uk": "Світ"
+   },
+   "upright": {
+    "en": "Completion and wholeness. A cycle closes successfully.",
+    "uk": "Завершеність і цілісність. Цикл успішно замикається."
+   },
+   "reversed": {
+    "en": "Something is left unfinished. Close the loop before starting anew.",
+    "uk": "Щось лишилося незавершеним. Закрийте цикл, перш ніж починати нове."
+   }
+  },
+  {
+   "id": "wands-01",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 1,
+   "name": {
+    "en": "Ace of Wands",
+    "uk": "Туз Жезлів"
+   },
+   "upright": {
+    "en": "A spark of inspiration and new energy. Start the thing you've been burning to do.",
+    "uk": "Іскра натхнення і нова енергія. Почніть те, до чого давно горить душа."
+   },
+   "reversed": {
+    "en": "A delayed start or lost motivation. Find what really lights you up.",
+    "uk": "Затримка старту або втрачена мотивація. Знайдіть, що вас справді запалює."
+   }
+  },
+  {
+   "id": "wands-02",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 2,
+   "name": {
+    "en": "Two of Wands",
+    "uk": "Двійка Жезлів"
+   },
+   "upright": {
+    "en": "Planning and looking ahead. The world is bigger than your current walls.",
+    "uk": "Планування і погляд у майбутнє. Світ більший за ваші нинішні стіни."
+   },
+   "reversed": {
+    "en": "Fear of leaving your comfort zone or a plan without action.",
+    "uk": "Страх вийти із зони комфорту або план без дій."
+   }
+  },
+  {
+   "id": "wands-03",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 3,
+   "name": {
+    "en": "Three of Wands",
+    "uk": "Трійка Жезлів"
+   },
+   "upright": {
+    "en": "Expansion and first results. Your efforts are starting to pay off.",
+    "uk": "Розширення і перші результати. Ваші зусилля починають окупатися."
+   },
+   "reversed": {
+    "en": "Delays and obstacles on the way. Be patient and adjust the course.",
+    "uk": "Затримки й перешкоди в дорозі. Наберіться терпіння і скоригуйте курс."
+   }
+  },
+  {
+   "id": "wands-04",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 4,
+   "name": {
+    "en": "Four of Wands",
+    "uk": "Четвірка Жезлів"
+   },
+   "upright": {
+    "en": "Celebration, home and stability. A moment worth enjoying together.",
+    "uk": "Свято, дім і стабільність. Момент, яким варто насолодитися разом."
+   },
+   "reversed": {
+    "en": "Tension at home or a celebration postponed. Look for the source of unrest.",
+    "uk": "Напруга вдома або відкладене свято. Пошукайте джерело неспокою."
+   }
+  },
+  {
+   "id": "wands-05",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 5,
+   "name": {
+    "en": "Five of Wands",
+    "uk": "П'ятірка Жезлів"
+   },
+   "upright": {
+    "en": "Competition and clashing opinions. Healthy rivalry can sharpen you.",
+    "uk": "Суперництво і зіткнення думок. Здорова конкуренція може загартувати."
+   },
+   "reversed": {
+    "en": "Avoiding conflict or a fight that drains everyone. Seek common ground.",
+    "uk": "Уникання конфлікту або сварка, що виснажує всіх. Шукайте спільну мову."
+   }
+  },
+  {
+   "id": "wands-06",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 6,
+   "name": {
+    "en": "Six of Wands",
+    "uk": "Шістка Жезлів"
+   },
+   "upright": {
+    "en": "Victory and recognition. Others see your success.",
+    "uk": "Перемога і визнання. Інші бачать ваш успіх."
+   },
+   "reversed": {
+    "en": "Fear of failure or lack of recognition. Don't let others' opinions define you.",
+    "uk": "Страх поразки або брак визнання. Не дозволяйте чужій думці визначати вас."
+   }
+  },
+  {
+   "id": "wands-07",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 7,
+   "name": {
+    "en": "Seven of Wands",
+    "uk": "Сімка Жезлів"
+   },
+   "upright": {
+    "en": "Standing your ground. Defend what matters to you.",
+    "uk": "Відстоювання своєї позиції. Захищайте те, що для вас важливо."
+   },
+   "reversed": {
+    "en": "Feeling overwhelmed or giving up a position. Choose your battles.",
+    "uk": "Перевантаження або здача позицій. Обирайте, за що боротися."
+   }
+  },
+  {
+   "id": "wands-08",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 8,
+   "name": {
+    "en": "Eight of Wands",
+    "uk": "Вісімка Жезлів"
+   },
+   "upright": {
+    "en": "Fast movement and news. Things are about to speed up.",
+    "uk": "Швидкий рух і новини. Події ось-ось пришвидшаться."
+   },
+   "reversed": {
+    "en": "Delays, haste or crossed signals. Slow down to avoid mistakes.",
+    "uk": "Затримки, поспіх або плутанина. Сповільніться, щоб не помилитися."
+   }
+  },
+  {
+   "id": "wands-09",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 9,
+   "name": {
+    "en": "Nine of Wands",
+    "uk": "Дев'ятка Жезлів"
+   },
+   "upright": {
+    "en": "Resilience near the finish line. You're tired but almost there.",
+    "uk": "Стійкість на фінішній прямій. Ви втомилися, але майже на місці."
+   },
+   "reversed": {
+    "en": "Exhaustion or defensiveness. Ask for help instead of carrying everything alone.",
+    "uk": "Виснаження або постійна оборона. Попросіть допомоги замість нести все самотужки."
+   }
+  },
+  {
+   "id": "wands-10",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 10,
+   "name": {
+    "en": "Ten of Wands",
+    "uk": "Десятка Жезлів"
+   },
+   "upright": {
+    "en": "A heavy load of responsibilities. Not everything must be carried by you.",
+    "uk": "Важкий тягар обов'язків. Не все мусите нести саме ви."
+   },
+   "reversed": {
+    "en": "Putting down burdens or collapsing under them. Delegate and let go.",
+    "uk": "Скидання тягаря або падіння під ним. Делегуйте і відпускайте."
+   }
+  },
+  {
+   "id": "wands-11",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 11,
+   "name": {
+    "en": "Page of Wands",
+    "uk": "Паж Жезлів"
+   },
+   "upright": {
+    "en": "Curiosity and exciting news. A new idea or adventure calls.",
+    "uk": "Цікавість і хвилюючі новини. Кличе нова ідея чи пригода."
+   },
+   "reversed": {
+    "en": "Restless ideas without follow-through. Finish what you start.",
+    "uk": "Неспокійні ідеї без втілення. Доводьте розпочате до кінця."
+   }
+  },
+  {
+   "id": "wands-12",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 12,
+   "name": {
+    "en": "Knight of Wands",
+    "uk": "Лицар Жезлів"
+   },
+   "upright": {
+    "en": "Passion, action and adventure. Bold moves bring momentum.",
+    "uk": "Пристрасть, дія і пригоди. Сміливі кроки дають розгін."
+   },
+   "reversed": {
+    "en": "Impulsiveness or frustration. Energy without direction burns out.",
+    "uk": "Імпульсивність або роздратування. Енергія без напрямку швидко згорає."
+   }
+  },
+  {
+   "id": "wands-13",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 13,
+   "name": {
+    "en": "Queen of Wands",
+    "uk": "Королева Жезлів"
+   },
+   "upright": {
+    "en": "Confidence, warmth and charisma. Shine and inspire others.",
+    "uk": "Впевненість, тепло і харизма. Сяйте і надихайте інших."
+   },
+   "reversed": {
+    "en": "Jealousy or self-doubt. Reconnect with your inner fire.",
+    "uk": "Ревнощі або невпевненість. Поверніться до свого внутрішнього вогню."
+   }
+  },
+  {
+   "id": "wands-14",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": 14,
+   "name": {
+    "en": "King of Wands",
+    "uk": "Король Жезлів"
+   },
+   "upright": {
+    "en": "Visionary leadership. Take the lead and turn vision into reality.",
+    "uk": "Лідерство з баченням. Ведіть за собою і втілюйте задуми."
+   },
+   "reversed": {
+    "en": "Impatience or domineering behavior. Lead by example, not by force.",
+    "uk": "Нетерплячість або владність. Ведіть прикладом, а не силою."
+   }
+  },
+  {
+   "id": "cups-01",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 1,
+   "name": {
+    "en": "Ace of Cups",
+    "uk": "Туз Кубків"
+   },
+   "upright": {
+    "en": "New love, compassion and emotional renewal. Open your heart.",
+    "uk": "Нове кохання, співчуття та емоційне оновлення. Відкрийте серце."
+   },
+   "reversed": {
+    "en": "Blocked feelings or emotional emptiness. Start by being kind to yourself.",
+    "uk": "Заблоковані почуття або емоційна порожнеча. Почніть з доброти до себе."
+   }
+  },
+  {
+   "id": "cups-02",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 2,
+   "name": {
+    "en": "Two of Cups",
+    "uk": "Двійка Кубків"
+   },
+   "upright": {
+    "en": "Partnership and mutual attraction. A connection of equals.",
+    "uk": "Партнерство і взаємна симпатія. Зв'язок рівних."
+   },
+   "reversed": {
+    "en": "Imbalance or misunderstanding in a relationship. Talk honestly.",
+    "uk": "Дисбаланс або непорозуміння у стосунках. Поговоріть відверто."
+   }
+  },
+  {
+   "id": "cups-03",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 3,
+   "name": {
+    "en": "Three of Cups",
+    "uk": "Трійка Кубків"
+   },
+   "upright": {
+    "en": "Friendship, community and celebration. Share joy with your people.",
+    "uk": "Дружба, спільнота і свято. Діліться радістю зі своїми людьми."
+   },
+   "reversed": {
+    "en": "Gossip, overindulgence or feeling left out. Choose your circle wisely.",
+    "uk": "Плітки, надмір або відчуття відчуженості. Обирайте оточення уважно."
+   }
+  },
+  {
+   "id": "cups-04",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 4,
+   "name": {
+    "en": "Four of Cups",
+    "uk": "Четвірка Кубків"
+   },
+   "upright": {
+    "en": "Apathy and contemplation. You may be missing an offer right in front of you.",
+    "uk": "Апатія і споглядання. Можливо, ви не помічаєте пропозицію просто перед собою."
+   },
+   "reversed": {
+    "en": "Waking up from apathy and seeing new chances.",
+    "uk": "Пробудження від апатії та нові можливості."
+   }
+  },
+  {
+   "id": "cups-05",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 5,
+   "name": {
+    "en": "Five of Cups",
+    "uk": "П'ятірка Кубків"
+   },
+   "upright": {
+    "en": "Loss and regret. Grieve, but notice what still remains.",
+    "uk": "Втрата і жаль. Дайте собі погорювати, але помітьте, що лишилося."
+   },
+   "reversed": {
+    "en": "Acceptance and moving on. You're ready to forgive and heal.",
+    "uk": "Прийняття і рух далі. Ви готові пробачити і зцілитися."
+   }
+  },
+  {
+   "id": "cups-06",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 6,
+   "name": {
+    "en": "Six of Cups",
+    "uk": "Шістка Кубків"
+   },
+   "upright": {
+    "en": "Nostalgia, childhood and innocent joy. The past offers warmth.",
+    "uk": "Ностальгія, дитинство і щира радість. Минуле дарує тепло."
+   },
+   "reversed": {
+    "en": "Living in the past. Take the lessons and step forward.",
+    "uk": "Життя минулим. Візьміть уроки і зробіть крок уперед."
+   }
+  },
+  {
+   "id": "cups-07",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 7,
+   "name": {
+    "en": "Seven of Cups",
+    "uk": "Сімка Кубків"
+   },
+   "upright": {
+    "en": "Many options and daydreams. Not every illusion is real.",
+    "uk": "Багато варіантів і мрій. Не кожна ілюзія справжня."
+   },
+   "reversed": {
+    "en": "Clarity arrives and the right choice becomes visible.",
+    "uk": "Приходить ясність, і правильний вибір стає очевидним."
+   }
+  },
+  {
+   "id": "cups-08",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 8,
+   "name": {
+    "en": "Eight of Cups",
+    "uk": "Вісімка Кубків"
+   },
+   "upright": {
+    "en": "Walking away from what no longer fulfills you. Seek deeper meaning.",
+    "uk": "Відхід від того, що більше не наповнює. Шукайте глибший сенс."
+   },
+   "reversed": {
+    "en": "Fear of leaving or drifting without purpose.",
+    "uk": "Страх піти або блукання без мети."
+   }
+  },
+  {
+   "id": "cups-09",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 9,
+   "name": {
+    "en": "Nine of Cups",
+    "uk": "Дев'ятка Кубків"
+   },
+   "upright": {
+    "en": "Wishes coming true and satisfaction. Enjoy what you've achieved.",
+    "uk": "Здійснення бажань і задоволення. Насолоджуйтеся досягнутим."
+   },
+   "reversed": {
+    "en": "Smugness or a wish that didn't bring happiness. Look deeper at what you want.",
+    "uk": "Самовдоволення або бажання, що не принесло щастя. Подивіться глибше, чого прагнете."
+   }
+  },
+  {
+   "id": "cups-10",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 10,
+   "name": {
+    "en": "Ten of Cups",
+    "uk": "Десятка Кубків"
+   },
+   "upright": {
+    "en": "Harmony, family and emotional fulfillment. Happiness at home.",
+    "uk": "Гармонія, родина та емоційна повнота. Щастя вдома."
+   },
+   "reversed": {
+    "en": "Family tension or broken ideals. Real connection matters more than a perfect picture.",
+    "uk": "Сімейна напруга або зруйновані ідеали. Справжній зв'язок важливіший за ідеальну картинку."
+   }
+  },
+  {
+   "id": "cups-11",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 11,
+   "name": {
+    "en": "Page of Cups",
+    "uk": "Паж Кубків"
+   },
+   "upright": {
+    "en": "A sweet message or creative impulse. Let yourself feel and dream.",
+    "uk": "Приємна звістка або творчий порив. Дозвольте собі відчувати й мріяти."
+   },
+   "reversed": {
+    "en": "Emotional immaturity or a blocked creative spark.",
+    "uk": "Емоційна незрілість або заблокована творча іскра."
+   }
+  },
+  {
+   "id": "cups-12",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 12,
+   "name": {
+    "en": "Knight of Cups",
+    "uk": "Лицар Кубків"
+   },
+   "upright": {
+    "en": "Romance, charm and following the heart. An invitation or offer.",
+    "uk": "Романтика, чарівність і поклик серця. Запрошення чи пропозиція."
+   },
+   "reversed": {
+    "en": "Moodiness or unrealistic expectations. Keep your feet on the ground.",
+    "uk": "Мінливий настрій або нереальні очікування. Тримайте ноги на землі."
+   }
+  },
+  {
+   "id": "cups-13",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 13,
+   "name": {
+    "en": "Queen of Cups",
+    "uk": "Королева Кубків"
+   },
+   "upright": {
+    "en": "Empathy, intuition and emotional care. Trust your feelings.",
+    "uk": "Емпатія, інтуїція і турбота. Довіряйте своїм почуттям."
+   },
+   "reversed": {
+    "en": "Emotional overwhelm or codependence. Care for yourself too.",
+    "uk": "Емоційне перевантаження або співзалежність. Дбайте і про себе."
+   }
+  },
+  {
+   "id": "cups-14",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": 14,
+   "name": {
+    "en": "King of Cups",
+    "uk": "Король Кубків"
+   },
+   "upright": {
+    "en": "Emotional balance and calm wisdom. Stay steady in stormy waters.",
+    "uk": "Емоційна рівновага і спокійна мудрість. Тримайтеся рівно у бурхливих водах."
+   },
+   "reversed": {
+    "en": "Suppressed emotions or manipulation. Let feelings out in a healthy way.",
+    "uk": "Придушені емоції або маніпуляції. Дайте почуттям здоровий вихід."
+   }
+  },
+  {
+   "id": "swords-01",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 1,
+   "name": {
+    "en": "Ace of Swords",
+    "uk": "Туз Мечів"
+   },
+   "upright": {
+    "en": "Clarity, truth and a breakthrough idea. Cut through confusion.",
+    "uk": "Ясність, правда і прорив у думках. Розітніть плутанину."
+   },
+   "reversed": {
+    "en": "Confusion or harsh words. Think before you speak.",
+    "uk": "Плутанина або різкі слова. Подумайте, перш ніж говорити."
+   }
+  },
+  {
+   "id": "swords-02",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 2,
+   "name": {
+    "en": "Two of Swords",
+    "uk": "Двійка Мечів"
+   },
+   "upright": {
+    "en": "A difficult decision or stalemate. Avoiding the choice won't make it go away.",
+    "uk": "Важке рішення або глухий кут. Уникання вибору не змусить його зникнути."
+   },
+   "reversed": {
+    "en": "Information overload or a decision finally made.",
+    "uk": "Перевантаження інформацією або нарешті ухвалене рішення."
+   }
+  },
+  {
+   "id": "swords-03",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 3,
+   "name": {
+    "en": "Three of Swords",
+    "uk": "Трійка Мечів"
+   },
+   "upright": {
+    "en": "Heartbreak and painful truth. It hurts, and healing starts by admitting it.",
+    "uk": "Розбите серце і болюча правда. Боляче, і зцілення починається з визнання."
+   },
+   "reversed": {
+    "en": "Recovery and releasing pain. Forgiveness opens the door.",
+    "uk": "Одужання і відпускання болю. Пробачення відчиняє двері."
+   }
+  },
+  {
+   "id": "swords-04",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 4,
+   "name": {
+    "en": "Four of Swords",
+    "uk": "Четвірка Мечів"
+   },
+   "upright": {
+    "en": "Rest, recovery and quiet. Your mind needs a pause.",
+    "uk": "Відпочинок, відновлення і тиша. Розуму потрібна пауза."
+   },
+   "reversed": {
+    "en": "Restlessness or burnout. You can't run on empty forever.",
+    "uk": "Неспокій або вигорання. Не можна вічно працювати на порожньому баку."
+   }
+  },
+  {
+   "id": "swords-05",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 5,
+   "name": {
+    "en": "Five of Swords",
+    "uk": "П'ятірка Мечів"
+   },
+   "upright": {
+    "en": "Conflict where winning costs too much. Is this fight worth it?",
+    "uk": "Конфлікт, де перемога коштує надто дорого. Чи варта ця боротьба?"
+   },
+   "reversed": {
+    "en": "Reconciliation or moving past a conflict.",
+    "uk": "Примирення або вихід із конфлікту."
+   }
+  },
+  {
+   "id": "swords-06",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 6,
+   "name": {
+    "en": "Six of Swords",
+    "uk": "Шістка Мечів"
+   },
+   "upright": {
+    "en": "Transition to calmer waters. You're leaving trouble behind.",
+    "uk": "Перехід у спокійніші води. Ви залишаєте труднощі позаду."
+   },
+   "reversed": {
+    "en": "Resistance to change or unfinished baggage.",
+    "uk": "Опір змінам або незавершений багаж минулого."
+   }
+  },
+  {
+   "id": "swords-07",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 7,
+   "name": {
+    "en": "Seven of Swords",
+    "uk": "Сімка Мечів"
+   },
+   "upright": {
+    "en": "Strategy, secrecy or getting away with something. Be careful whom you trust.",
+    "uk": "Стратегія, секрети або хитрість. Будьте уважні, кому довіряєте."
+   },
+   "reversed": {
+    "en": "Coming clean or a plan exposed. Honesty is the best tactic now.",
+    "uk": "Визнання або розкритий план. Чесність зараз найкраща тактика."
+   }
+  },
+  {
+   "id": "swords-08",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 8,
+   "name": {
+    "en": "Eight of Swords",
+    "uk": "Вісімка Мечів"
+   },
+   "upright": {
+    "en": "Feeling trapped by your own thoughts. The bindings are looser than they seem.",
+    "uk": "Відчуття пастки власних думок. Пута слабші, ніж здається."
+   },
+   "reversed": {
+    "en": "Release from limiting beliefs. You see the way out.",
+    "uk": "Звільнення від обмежувальних переконань. Ви бачите вихід."
+   }
+  },
+  {
+   "id": "swords-09",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 9,
+   "name": {
+    "en": "Nine of Swords",
+    "uk": "Дев'ятка Мечів"
+   },
+   "upright": {
+    "en": "Anxiety and sleepless worry. Fears grow larger in the dark.",
+    "uk": "Тривога і безсонні думки. Страхи ростуть у темряві."
+   },
+   "reversed": {
+    "en": "Hope returns and fears lose their grip. Talk to someone.",
+    "uk": "Повертається надія, страхи відпускають. Поговоріть з кимось."
+   }
+  },
+  {
+   "id": "swords-10",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 10,
+   "name": {
+    "en": "Ten of Swords",
+    "uk": "Десятка Мечів"
+   },
+   "upright": {
+    "en": "A painful ending, rock bottom. From here the only way is up.",
+    "uk": "Болюче завершення, саме дно. Звідси шлях лише вгору."
+   },
+   "reversed": {
+    "en": "Recovery after a hard fall. The worst is over.",
+    "uk": "Відновлення після важкого падіння. Найгірше позаду."
+   }
+  },
+  {
+   "id": "swords-11",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 11,
+   "name": {
+    "en": "Page of Swords",
+    "uk": "Паж Мечів"
+   },
+   "upright": {
+    "en": "Curiosity, new ideas and alertness. Ask questions.",
+    "uk": "Цікавість, нові ідеї і пильність. Ставте запитання."
+   },
+   "reversed": {
+    "en": "Gossip or empty talk. Words without substance.",
+    "uk": "Плітки або порожні балачки. Слова без змісту."
+   }
+  },
+  {
+   "id": "swords-12",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 12,
+   "name": {
+    "en": "Knight of Swords",
+    "uk": "Лицар Мечів"
+   },
+   "upright": {
+    "en": "Fast, ambitious action. Charge ahead with a clear goal.",
+    "uk": "Швидкі, амбітні дії. Мчіть уперед з чіткою метою."
+   },
+   "reversed": {
+    "en": "Rushing blindly or aggression. Speed without a plan crashes.",
+    "uk": "Сліпий поспіх або агресія. Швидкість без плану закінчується аварією."
+   }
+  },
+  {
+   "id": "swords-13",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 13,
+   "name": {
+    "en": "Queen of Swords",
+    "uk": "Королева Мечів"
+   },
+   "upright": {
+    "en": "Clear thinking and honest boundaries. Speak the truth with grace.",
+    "uk": "Ясне мислення і чесні межі. Кажіть правду з гідністю."
+   },
+   "reversed": {
+    "en": "Coldness or bitterness. Don't let past pain harden you.",
+    "uk": "Холодність або гіркота. Не дозволяйте минулому болю зробити вас черствим."
+   }
+  },
+  {
+   "id": "swords-14",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": 14,
+   "name": {
+    "en": "King of Swords",
+    "uk": "Король Мечів"
+   },
+   "upright": {
+    "en": "Intellectual authority and fair judgment. Decide with your head.",
+    "uk": "Інтелектуальний авторитет і справедливе судження. Вирішуйте головою."
+   },
+   "reversed": {
+    "en": "Abuse of power or cold logic without heart.",
+    "uk": "Зловживання владою або холодна логіка без серця."
+   }
+  },
+  {
+   "id": "pentacles-01",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 1,
+   "name": {
+    "en": "Ace of Pentacles",
+    "uk": "Туз Пентаклів"
+   },
+   "upright": {
+    "en": "A new financial or practical opportunity. Plant the seed.",
+    "uk": "Нова фінансова чи практична можливість. Посадіть зерно."
+   },
+   "reversed": {
+    "en": "A missed chance or poor planning. Check the ground before sowing.",
+    "uk": "Втрачений шанс або погане планування. Перевірте ґрунт, перш ніж сіяти."
+   }
+  },
+  {
+   "id": "pentacles-02",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 2,
+   "name": {
+    "en": "Two of Pentacles",
+    "uk": "Двійка Пентаклів"
+   },
+   "upright": {
+    "en": "Juggling priorities. Stay flexible and keep the balance.",
+    "uk": "Жонглювання пріоритетами. Будьте гнучкими і тримайте баланс."
+   },
+   "reversed": {
+    "en": "Overcommitment or financial disorder. Drop something.",
+    "uk": "Перевантаження або фінансовий безлад. Відмовтеся від чогось."
+   }
+  },
+  {
+   "id": "pentacles-03",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 3,
+   "name": {
+    "en": "Three of Pentacles",
+    "uk": "Трійка Пентаклів"
+   },
+   "upright": {
+    "en": "Teamwork, skill and craftsmanship. Your work is being noticed.",
+    "uk": "Командна робота, майстерність і ремесло. Вашу роботу помічають."
+   },
+   "reversed": {
+    "en": "Poor collaboration or sloppy work. Align the team.",
+    "uk": "Погана співпраця або недбала робота. Узгодьте дії команди."
+   }
+  },
+  {
+   "id": "pentacles-04",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 4,
+   "name": {
+    "en": "Four of Pentacles",
+    "uk": "Четвірка Пентаклів"
+   },
+   "upright": {
+    "en": "Security and saving. Holding on too tightly can block growth.",
+    "uk": "Безпека і заощадження. Надто міцна хватка може заважати зростанню."
+   },
+   "reversed": {
+    "en": "Greed or letting go of control over money.",
+    "uk": "Жадібність або відпускання контролю над грошима."
+   }
+  },
+  {
+   "id": "pentacles-05",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 5,
+   "name": {
+    "en": "Five of Pentacles",
+    "uk": "П'ятірка Пентаклів"
+   },
+   "upright": {
+    "en": "Hardship, loss or feeling left out in the cold. Help is closer than you think.",
+    "uk": "Скрута, втрати або відчуття, що вас лишили на холоді. Допомога ближче, ніж здається."
+   },
+   "reversed": {
+    "en": "Recovery from hardship. Things are getting warmer.",
+    "uk": "Вихід зі скрути. Стає тепліше."
+   }
+  },
+  {
+   "id": "pentacles-06",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 6,
+   "name": {
+    "en": "Six of Pentacles",
+    "uk": "Шістка Пентаклів"
+   },
+   "upright": {
+    "en": "Generosity, giving and receiving. Balance what you give and take.",
+    "uk": "Щедрість, уміння давати і приймати. Тримайте баланс між ними."
+   },
+   "reversed": {
+    "en": "Strings attached or one-sided giving.",
+    "uk": "Допомога з умовами або однобічна щедрість."
+   }
+  },
+  {
+   "id": "pentacles-07",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 7,
+   "name": {
+    "en": "Seven of Pentacles",
+    "uk": "Сімка Пентаклів"
+   },
+   "upright": {
+    "en": "Patience and long-term investment. The harvest takes time.",
+    "uk": "Терпіння і довгострокові вкладення. Урожай потребує часу."
+   },
+   "reversed": {
+    "en": "Impatience or investing in the wrong thing. Reassess.",
+    "uk": "Нетерплячість або вкладення не туди. Переоцініть."
+   }
+  },
+  {
+   "id": "pentacles-08",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 8,
+   "name": {
+    "en": "Eight of Pentacles",
+    "uk": "Вісімка Пентаклів"
+   },
+   "upright": {
+    "en": "Diligence and mastering a skill. Practice makes progress.",
+    "uk": "Старанність і опанування майстерності. Практика веде до прогресу."
+   },
+   "reversed": {
+    "en": "Perfectionism or lack of focus. Quality over burnout.",
+    "uk": "Перфекціонізм або розфокус. Якість важливіша за вигорання."
+   }
+  },
+  {
+   "id": "pentacles-09",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 9,
+   "name": {
+    "en": "Nine of Pentacles",
+    "uk": "Дев'ятка Пентаклів"
+   },
+   "upright": {
+    "en": "Independence and well-earned comfort. Enjoy the fruits of your work.",
+    "uk": "Незалежність і заслужений комфорт. Насолоджуйтеся плодами праці."
+   },
+   "reversed": {
+    "en": "Overworking or depending on others for security.",
+    "uk": "Перепрацювання або залежність від інших заради безпеки."
+   }
+  },
+  {
+   "id": "pentacles-10",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 10,
+   "name": {
+    "en": "Ten of Pentacles",
+    "uk": "Десятка Пентаклів"
+   },
+   "upright": {
+    "en": "Wealth, legacy and family stability. Long-term security.",
+    "uk": "Багатство, спадок і сімейна стабільність. Довгострокова безпека."
+   },
+   "reversed": {
+    "en": "Family disputes over money or short-term thinking.",
+    "uk": "Сімейні суперечки через гроші або короткострокове мислення."
+   }
+  },
+  {
+   "id": "pentacles-11",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 11,
+   "name": {
+    "en": "Page of Pentacles",
+    "uk": "Паж Пентаклів"
+   },
+   "upright": {
+    "en": "A new opportunity to learn or earn. Study and plan.",
+    "uk": "Нова можливість навчитися чи заробити. Вчіться і плануйте."
+   },
+   "reversed": {
+    "en": "Procrastination or lack of progress. Take the first practical step.",
+    "uk": "Прокрастинація або брак прогресу. Зробіть перший практичний крок."
+   }
+  },
+  {
+   "id": "pentacles-12",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 12,
+   "name": {
+    "en": "Knight of Pentacles",
+    "uk": "Лицар Пентаклів"
+   },
+   "upright": {
+    "en": "Steady, reliable progress. Slow and consistent wins.",
+    "uk": "Стабільний, надійний прогрес. Повільно і послідовно — до перемоги."
+   },
+   "reversed": {
+    "en": "Stagnation or boredom. Routine has turned into a rut.",
+    "uk": "Застій або нудьга. Рутина перетворилася на колію."
+   }
+  },
+  {
+   "id": "pentacles-13",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 13,
+   "name": {
+    "en": "Queen of Pentacles",
+    "uk": "Королева Пентаклів"
+   },
+   "upright": {
+    "en": "Practical care and abundance. Nurture your home and resources.",
+    "uk": "Практична турбота і достаток. Плекайте свій дім і ресурси."
+   },
+   "reversed": {
+    "en": "Neglecting self-care or financial worries. Find balance.",
+    "uk": "Нехтування собою або фінансові тривоги. Знайдіть рівновагу."
+   }
+  },
+  {
+   "id": "pentacles-14",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": 14,
+   "name": {
+    "en": "King of Pentacles",
+    "uk": "Король Пентаклів"
+   },
+   "upright": {
+    "en": "Success, security and prosperity. A solid, reliable foundation.",
+    "uk": "Успіх, безпека і процвітання. Міцний, надійний фундамент."
+   },
+   "reversed": {
+    "en": "Materialism or stubbornness. Money isn't the only measure.",
+    "uk": "Матеріалізм або впертість. Гроші не єдина міра."
+   }
+  }
+ ]
+}
