@@ -112,7 +112,7 @@ struct ReadingView: View {
                 Label("Reading", systemImage: "sparkles")
                     .font(.headline)
                     .foregroundStyle(Theme.paleGold)
-                interpretationBody(session)
+                InterpretationBody(session: session) { showPaywall = true }
             }
             .panel()
 
@@ -127,30 +127,6 @@ struct ReadingView: View {
                 .frame(maxWidth: .infinity)
         }
         .padding(.horizontal, 16)
-    }
-
-    @ViewBuilder
-    private func interpretationBody(_ session: ReadingSession) -> some View {
-        switch session.phase {
-        case .failed(let error):
-            ErrorMessageView(error: error) {
-                showPaywall = true
-            }
-        default:
-            if session.visibleInterpretation.isEmpty {
-                HStack(spacing: 10) {
-                    ProgressView()
-                    Text("The cards are speaking…")
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            } else {
-                Text(session.visibleInterpretation)
-                    .foregroundStyle(Theme.text)
-                    .lineSpacing(4)
-                    .textSelection(.enabled)
-                    .animation(.easeIn(duration: 0.2), value: session.visibleInterpretation)
-            }
-        }
     }
 
     private func startIfNeeded() async {
@@ -333,5 +309,51 @@ struct ErrorMessageView: View {
         case .server, .network:
             "The reading couldn't be loaded. Check your connection; the card meanings above are still yours."
         }
+    }
+}
+
+/// The AI text and its states. A separate view so that, while text streams in, only this view
+/// re-renders and not the whole screen with the card images.
+struct InterpretationBody: View {
+    let session: ReadingSession
+    let onSubscribe: () -> Void
+
+    var body: some View {
+        switch session.phase {
+        case .failed(let error):
+            ErrorMessageView(error: error, onSubscribe: onSubscribe)
+        default:
+            let text = session.visibleInterpretation
+            if text.isEmpty {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("The cards are speaking…")
+                        .foregroundStyle(Theme.secondaryText)
+                }
+            } else if session.phase == .finished {
+                Text(text)
+                    .foregroundStyle(Theme.text)
+                    .lineSpacing(4)
+                    .textSelection(.enabled)
+            } else {
+                // No selection and no animation while the text is still growing: both make every
+                // update expensive.
+                // One Text per paragraph, so a new chunk only re-lays out the last one.
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(Array(Self.paragraphs(of: text).enumerated()), id: \.offset) { _, paragraph in
+                        Text(paragraph)
+                            .foregroundStyle(Theme.text)
+                            .lineSpacing(4)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }
+        }
+    }
+
+    static func paragraphs(of text: String) -> [String] {
+        text.components(separatedBy: "\n\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
     }
 }

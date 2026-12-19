@@ -31,6 +31,11 @@ final class ReadingSession {
     private(set) var wasAccepted = false
 
     private var streamTask: Task<Void, Never>?
+    /// Chunks that arrived since the screen was last updated. The server sends many tiny chunks;
+    /// publishing each one re-renders the screen dozens of times a second and makes scrolling stutter.
+    private var unpublishedText = ""
+    private var publishTask: Task<Void, Never>?
+    static let publishInterval: Duration = .milliseconds(120)
 
     init(spread: Spread, question: String, deck: Deck = .bundled, drawn: [DrawnCard]? = nil,
          revealed: Set<Int> = []) {
@@ -86,19 +91,38 @@ final class ReadingSession {
         updatePhaseAfterReveal()
     }
 
-    func cancel() { streamTask?.cancel() }
+    func cancel() {
+        streamTask?.cancel()
+        publishTask?.cancel()
+    }
 
     private func receive(_ chunk: String) {
         wasAccepted = true
-        bufferedText += chunk
+        unpublishedText += chunk
+        guard publishTask == nil else { return }
+        publishTask = Task { [weak self] in
+            try? await Task.sleep(for: Self.publishInterval)
+            self?.publishText()
+        }
+    }
+
+    /// Moves the collected chunks into `bufferedText` in one update.
+    private func publishText() {
+        publishTask?.cancel()
+        publishTask = nil
+        guard !unpublishedText.isEmpty else { return }
+        bufferedText += unpublishedText
+        unpublishedText = ""
     }
 
     private func finishStream() {
+        publishText()
         streamFinished = true
         if allRevealed, error == nil { phase = .finished }
     }
 
     private func fail(_ error: InterpretationError) {
+        publishText()
         self.error = error
         if allRevealed { phase = .failed(error) }
     }

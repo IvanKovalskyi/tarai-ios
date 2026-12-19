@@ -23,7 +23,7 @@ final class SoundService {
     func playShuffle(enabled: Bool) {
         guard enabled, !isMuted, let player = makePlayer(named: "shuffle") else { return }
         effectPlayer = player
-        player.volume = 0.21  // Ivan, 19.12: -30%, then -50% from the first 0.6
+        player.volume = 0.126  // Ivan, 19.12: -30%, -50%, -40% from the first 0.6
         player.play()
     }
 
@@ -33,7 +33,7 @@ final class SoundService {
         guard enabled, !isMuted else { return }
         if flipPlayer == nil {
             flipPlayer = makePlayer(named: "flip")
-            flipPlayer?.volume = 0.245  // Ivan, 19.12: -30%, then -50% from the first 0.7
+            flipPlayer?.volume = 0.147  // Ivan, 19.12: -30%, -50%, -40% from the first 0.7
             flipPlayer?.prepareToPlay()
         }
         flipPlayer?.currentTime = 0
