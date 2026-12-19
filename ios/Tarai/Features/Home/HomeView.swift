@@ -29,20 +29,22 @@ struct HomeView: View {
         NavigationStack(path: $path) {
             ZStack {
                 StarfieldBackground()
-                ScrollView {
-                    VStack(spacing: 28) {
-                        header
-                        CardOfTheDayView()
-                        Button("New reading") { path.append(.newReading) }
-                            .buttonStyle(GoldButtonStyle())
-                            .zoomSource("newReading", in: transitions)
-                            .padding(.horizontal, 24)
-                            .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frame in
-                                appState.homeButtonFrame = frame
-                            }
-                    }
-                    .padding(.vertical, 24)
+                // No scrolling (Ivan, 19.12): everything fits one screen. The card shrinks to make
+                // room for its meaning once it is turned over, and the button stays at the bottom.
+                VStack(spacing: 20) {
+                    header
+                    CardOfTheDayView()
+                        .frame(maxHeight: .infinity)
+                    Button("New reading") { path.append(.newReading) }
+                        .buttonStyle(GoldButtonStyle())
+                        .zoomSource("newReading", in: transitions)
+                        .padding(.horizontal, 24)
+                        .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frame in
+                            appState.homeButtonFrame = frame
+                        }
                 }
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -135,7 +137,7 @@ struct CardOfTheDayView: View {
 
                 Button { reveal() } label: {
                     CardView(card: card, isReversed: drawn.isReversed, isFaceUp: isFaceUp)
-                        .frame(height: 300)
+                        .frame(minHeight: 120, maxHeight: 300)
                 }
                 .buttonStyle(PressableButtonStyle(haptic: false))
                 .sensoryFeedback(.impact(weight: .medium), trigger: flips)
@@ -156,6 +158,7 @@ struct CardOfTheDayView: View {
                     }
                     .panel()
                     .padding(.horizontal, 24)
+                    .layoutPriority(1)  // the card gives way, not the text
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
                 } else {
                     Text("Tap the card to turn it over")
