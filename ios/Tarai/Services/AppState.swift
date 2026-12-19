@@ -88,7 +88,7 @@ final class AppState {
         hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
         hasUsedFreeReading = defaults.bool(forKey: Keys.freeReading)
         soundEnabled = defaults.object(forKey: Keys.sound) as? Bool ?? true
-        musicEnabled = defaults.object(forKey: Keys.music) as? Bool ?? false
+        musicEnabled = defaults.object(forKey: Keys.music) as? Bool ?? true  // on by default (Ivan, 19.12)
         dailyReminderEnabled = defaults.bool(forKey: Keys.reminder)
         revealedCardOfDayDate = defaults.object(forKey: Keys.dayRevealed) as? Date
         cardOfDayTestReroll = defaults.integer(forKey: Keys.cardOfDayTestReroll)
