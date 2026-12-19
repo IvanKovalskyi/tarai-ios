@@ -40,3 +40,8 @@ Deno.test("the cards speak in the first person plural", () => {
   assert(SYSTEM_PROMPT.includes("ми не можемо тобі обіцяти"));
   assert(!SYSTEM_PROMPT.includes("You are the reader"));
 });
+
+Deno.test("the prompt does not assume the person's gender", () => {
+  assert(SYSTEM_PROMPT.includes("Don't assume the person's gender"));
+  assert(SYSTEM_PROMPT.includes("тобі може здаватися"));
+});
