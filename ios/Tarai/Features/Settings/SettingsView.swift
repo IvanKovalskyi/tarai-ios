@@ -27,7 +27,7 @@ struct SettingsView: View {
                 .listRowBackground(Theme.surface)
 
                 Section("Atmosphere") {
-                    Toggle("Shuffle sound", isOn: $appState.soundEnabled)
+                    Toggle("Card sounds", isOn: $appState.soundEnabled)
                     Toggle("Background music", isOn: $appState.musicEnabled)
                         .onChange(of: appState.musicEnabled) { _, enabled in
                             SoundService.shared.setMusic(enabled: enabled)
@@ -55,8 +55,10 @@ struct SettingsView: View {
                 .listRowBackground(Theme.surface)
 
                 Section("About") {
-                    Link("Privacy policy", destination: LegalLinks.privacy)
-                    Link("Terms of use", destination: LegalLinks.terms)
+                    NavigationLink("Privacy policy") { LegalDocumentView(document: .privacy) }
+                        .foregroundStyle(Theme.gold)
+                    NavigationLink("Terms of use") { LegalDocumentView(document: .terms) }
+                        .foregroundStyle(Theme.gold)
                     Text("Readings are for entertainment and self-reflection. They are not medical, legal or financial advice.")
                         .font(.footnote)
                         .foregroundStyle(Theme.secondaryText)

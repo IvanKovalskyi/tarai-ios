@@ -31,12 +31,12 @@
         }
       }
     },
-    "A personal AI reading of every spread, about your question": {
+    "An AI reading for your question": {
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Персональне ШІ-тлумачення кожного розкладу під ваше питання"
+            "value": "ШІ-тлумачення під ваше питання"
           }
         }
       }
@@ -441,12 +441,12 @@
         }
       }
     },
-    "Shuffle sound": {
+    "Card sounds": {
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Звук тасування"
+            "value": "Звуки карт"
           }
         }
       }

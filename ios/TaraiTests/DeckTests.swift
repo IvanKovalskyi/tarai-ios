@@ -47,7 +47,7 @@ final class DeckTests: XCTestCase {
         }
     }
 
-    func testReversedIsRoughlyHalf() {
+    func testReversedIsAbout15Percent() {
         var generator = SeededGenerator(seed: 7)
         var reversed = 0
         let total = 20_000
@@ -55,7 +55,7 @@ final class DeckTests: XCTestCase {
             reversed += deck.draw(count: 10, using: &generator).filter(\.isReversed).count
         }
         let ratio = Double(reversed) / Double(total)
-        XCTAssertEqual(ratio, 0.5, accuracy: 0.03)
+        XCTAssertEqual(ratio, Deck.reversedProbability, accuracy: 0.02)
     }
 
     func testSeededDrawIsReproducible() {

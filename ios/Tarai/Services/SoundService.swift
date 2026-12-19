@@ -1,8 +1,8 @@
 import AVFoundation
 import Foundation
 
-/// Shuffle sound and ambient music. The audio files are optional: drop `shuffle.m4a` and
-/// `ambient.m4a` (royalty-free) into the Resources folder and they are picked up automatically.
+/// Card sounds and ambient music. The files in Resources/Sounds are synthesised by
+/// `tools/make_sounds.py`, so they carry no third-party licence.
 @MainActor
 final class SoundService {
     static let shared = SoundService()
@@ -15,11 +15,26 @@ final class SoundService {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
     }
 
+    private var flipPlayer: AVAudioPlayer?
+
     func playShuffle(enabled: Bool) {
         guard enabled, let player = makePlayer(named: "shuffle") else { return }
         effectPlayer = player
         player.volume = 0.6
         player.play()
+    }
+
+    /// Plays when a card is turned face up. Flips can follow each other quickly, so the
+    /// player is reused and restarted instead of stacking overlapping copies.
+    func playFlip(enabled: Bool) {
+        guard enabled else { return }
+        if flipPlayer == nil {
+            flipPlayer = makePlayer(named: "flip")
+            flipPlayer?.volume = 0.7
+            flipPlayer?.prepareToPlay()
+        }
+        flipPlayer?.currentTime = 0
+        flipPlayer?.play()
     }
 
     func setMusic(enabled: Bool) {

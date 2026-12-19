@@ -19,13 +19,15 @@ struct Deck: Sendable {
     /// Spreads the user can pick for a new reading (the card of the day has its own screen).
     var readingSpreads: [Spread] { spreads.filter { $0.id != Spread.dayID } }
 
-    /// Draws `count` different cards. Each card lands reversed with probability 1/2,
-    /// like a physically shuffled deck where half the cards end up upside down.
+    /// Chance that a drawn card lands reversed (Ivan's decision, 19.12: 15%).
+    static let reversedProbability = 0.15
+
+    /// Draws `count` different cards. Each card lands reversed with `reversedProbability`.
     func draw<G: RandomNumberGenerator>(count: Int, using generator: inout G) -> [DrawnCard] {
         precondition(count <= cards.count, "Cannot draw more cards than the deck has")
         let picked = cards.shuffled(using: &generator).prefix(count)
         return picked.enumerated().map { index, card in
-            DrawnCard(cardID: card.id, isReversed: Bool.random(using: &generator), positionIndex: index)
+            DrawnCard(cardID: card.id, isReversed: Double.random(in: 0..<1, using: &generator) < Self.reversedProbability, positionIndex: index)
         }
     }
 

@@ -7,6 +7,7 @@ struct PaywallView: View {
     @Environment(PurchaseService.self) private var purchases
     @Environment(\.dismiss) private var dismiss
     @State private var selectedID: String?
+    @State private var legalDocument: LegalDocument?
 
     var body: some View {
         ZStack {
@@ -33,7 +34,7 @@ struct PaywallView: View {
                         .multilineTextAlignment(.center)
 
                     VStack(alignment: .leading, spacing: 12) {
-                        Benefit(text: "A personal AI reading of every spread, about your question")
+                        Benefit(text: "An AI reading for your question")
                         Benefit(text: "All spreads, from three cards to the Celtic Cross")
                         Benefit(text: "Up to 10 readings a day")
                         Benefit(text: "Your history stays private on your phone")
@@ -76,8 +77,8 @@ struct PaywallView: View {
                                 if purchases.isSubscribed { onSubscribed() }
                             }
                         }
-                        Link("Terms", destination: LegalLinks.terms)
-                        Link("Privacy", destination: LegalLinks.privacy)
+                        Button("Terms") { legalDocument = .terms }
+                        Button("Privacy") { legalDocument = .privacy }
                     }
                     .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)
@@ -91,6 +92,16 @@ struct PaywallView: View {
             }
         }
         .task { if purchases.options.isEmpty { await purchases.refresh() } }
+        .sheet(item: $legalDocument) { document in
+            NavigationStack {
+                LegalDocumentView(document: document)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { legalDocument = nil }
+                        }
+                    }
+            }
+        }
     }
 
     /// Annual is pre-selected: it is the better deal and the usual default.
@@ -150,6 +161,8 @@ private struct OptionRow: View {
     }
 }
 
+/// Public web addresses for the App Store listing (GitHub Pages from `docs/`, not published yet).
+/// The app itself shows the bundled copies, see `LegalDocumentView`.
 enum LegalLinks {
     static let privacy = URL(string: "https://ivankovalskyi.github.io/tarai-ios/privacy")!
     static let terms = URL(string: "https://ivankovalskyi.github.io/tarai-ios/terms")!

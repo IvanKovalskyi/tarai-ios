@@ -53,6 +53,7 @@ struct ReadingView: View {
                         SpreadLayoutView(session: session) { drawn in
                             guard !session.isRevealed(drawn) else { return }
                             flipCount += 1
+                            SoundService.shared.playFlip(enabled: appState.soundEnabled)
                             withAnimation { session.reveal(drawn) }
                         }
                         .sensoryFeedback(.impact(weight: .medium), trigger: flipCount)
@@ -267,7 +268,12 @@ struct ShuffleAnimationView: View {
                     )
             }
         }
+        // The fanned cards move well outside one card's frame; give the animation the whole
+        // width and some height so nothing is cut off at the card's edges.
+        .frame(maxWidth: .infinity, minHeight: 280)
+        .contentShape(Rectangle())
         .onAppear { phase = true }
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Shuffling the deck")
     }
 }

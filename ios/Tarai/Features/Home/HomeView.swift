@@ -150,6 +150,7 @@ struct CardOfTheDayView: View {
     private func reveal() {
         guard !isFaceUp else { return }
         flips += 1
+        SoundService.shared.playFlip(enabled: appState.soundEnabled)
         withAnimation(.easeInOut(duration: 0.4)) { isFaceUp = true }
         appState.markCardOfDayRevealed()
     }
