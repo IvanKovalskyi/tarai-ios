@@ -19,6 +19,7 @@ supabase db push           # creates reading_usage, free_readings, consume_readi
 
 supabase secrets set ANTHROPIC_API_KEY=... REVENUECAT_SECRET_KEY=...
 # optional: CLAUDE_MODEL=claude-haiku-5-5 DAILY_LIMIT=10 REVENUECAT_ENTITLEMENT=premium
+# testing before RevenueCat: DEV_PREMIUM_USER_IDS=<id>,<id>  (see below)
 
 supabase functions deploy reading
 ```
@@ -31,6 +32,20 @@ Then put these in `ios/Tarai/Config.plist`:
 | `SUPABASE_ANON_KEY` | Project Settings → API → anon public key |
 | `REVENUECAT_API_KEY` | RevenueCat → API keys → public iOS key |
 | `REVENUECAT_ENTITLEMENT_ID` | `premium` |
+
+## Testing before RevenueCat is set up
+
+Without `REVENUECAT_SECRET_KEY` nobody counts as a subscriber, so every reading after the first free
+one gets `402`. To test subscriber readings anyway, list app user ids in `DEV_PREMIUM_USER_IDS`
+(comma-separated). A test build without a RevenueCat key shows its id in Settings → Testing, with a
+Copy button.
+
+```bash
+supabase secrets set DEV_PREMIUM_USER_IDS="<id from the app>"
+```
+
+Listed ids still go through the daily limit. Unset it (`supabase secrets unset DEV_PREMIUM_USER_IDS`)
+once RevenueCat is live.
 
 ## How a request flows
 

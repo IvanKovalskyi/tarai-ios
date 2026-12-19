@@ -9,11 +9,14 @@
 //   REVENUECAT_ENTITLEMENT  entitlement id, default "premium"
 //   CLAUDE_MODEL            optional, default "claude-haiku-5-5"
 //   DAILY_LIMIT             optional, default 10
+//   DEV_PREMIUM_USER_IDS    optional, comma-separated app user ids treated as subscribers.
+//                           For testing before RevenueCat is set up; leave unset in production.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 
 import Anthropic from "npm:@anthropic-ai/sdk@1";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SYSTEM_PROMPT, userMessage, validate } from "./prompt.ts";
+import { devPremiumIDs } from "./access.ts";
 
 const MODEL = Deno.env.get("CLAUDE_MODEL") ?? "claude-haiku-5-5";
 const DAILY_LIMIT = Number(Deno.env.get("DAILY_LIMIT") ?? "10");
@@ -28,8 +31,11 @@ const supabase = createClient(
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
-/** True when RevenueCat says the user has the active entitlement. */
+const DEV_PREMIUM_USER_IDS = devPremiumIDs(Deno.env.get("DEV_PREMIUM_USER_IDS"));
+
+/** True when the id is on the test list, or RevenueCat says the user has the active entitlement. */
 async function isPremium(appUserID: string): Promise<boolean> {
+  if (DEV_PREMIUM_USER_IDS.has(appUserID)) return true;
   const key = Deno.env.get("REVENUECAT_SECRET_KEY");
   if (!key) return false;
   const res = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(appUserID)}`, {

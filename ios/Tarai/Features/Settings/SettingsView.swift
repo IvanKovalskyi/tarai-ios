@@ -54,6 +54,25 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Theme.surface)
 
+                if purchases.isSimulated && AppConfig.shared.hasBackend {
+                    // Until RevenueCat is set up, the server only knows a subscriber by this id
+                    // being listed in DEV_PREMIUM_USER_IDS.
+                    Section {
+                        Text(purchases.appUserID)
+                            .font(.footnote.monospaced())
+                            .foregroundStyle(Theme.text)
+                            .textSelection(.enabled)
+                            .accessibilityLabel(Text("App user ID"))
+                            .accessibilityValue(Text(verbatim: purchases.appUserID))
+                        Button("Copy ID") { UIPasteboard.general.string = purchases.appUserID }
+                    } header: {
+                        Text("Testing")
+                    } footer: {
+                        Text("Test builds only. Add this ID to DEV_PREMIUM_USER_IDS on the server to get subscriber readings before RevenueCat is set up.")
+                    }
+                    .listRowBackground(Theme.surface)
+                }
+
                 Section("About") {
                     NavigationLink("Privacy policy") { LegalDocumentView(document: .privacy) }
                         .foregroundStyle(Theme.gold)

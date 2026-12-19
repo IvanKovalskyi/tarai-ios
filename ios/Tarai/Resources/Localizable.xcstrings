@@ -11,6 +11,9 @@
         }
       }
     },
+    "%lld": {
+      "shouldTranslate": false
+    },
     "A free card every day": {
       "localizations": {
         "uk": {
@@ -27,16 +30,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "М'яке нагадування о 9:00, що ваша карта чекає."
-          }
-        }
-      }
-    },
-    "An AI reading for your question": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ШІ-тлумачення під ваше питання"
           }
         }
       }
@@ -67,6 +60,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Усі розклади, від трьох карт до Кельтського хреста"
+          }
+        }
+      }
+    },
+    "An AI reading for your question": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШІ-тлумачення під ваше питання"
+          }
+        }
+      }
+    },
+    "App user ID": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID користувача застосунку"
           }
         }
       }
@@ -141,6 +154,16 @@
         }
       }
     },
+    "Card sounds": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звуки карт"
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "uk": {
@@ -157,6 +180,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Далі"
+          }
+        }
+      }
+    },
+    "Copy ID": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопіювати ID"
           }
         }
       }
@@ -441,16 +474,6 @@
         }
       }
     },
-    "Card sounds": {
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Звуки карт"
-          }
-        }
-      }
-    },
     "Shuffling the deck": {
       "localizations": {
         "uk": {
@@ -571,12 +594,32 @@
         }
       }
     },
+    "Test builds only. Add this ID to DEV_PREMIUM_USER_IDS on the server to get subscriber readings before RevenueCat is set up.": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише в тестових збірках. Додайте цей ID у DEV_PREMIUM_USER_IDS на сервері, щоб отримувати тлумачення як підписник, поки RevenueCat не налаштований."
+          }
+        }
+      }
+    },
     "Test mode: no real payment is made.": {
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
             "value": "Тестовий режим: реальна оплата не списується."
+          }
+        }
+      }
+    },
+    "Testing": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестування"
           }
         }
       }
@@ -731,13 +774,10 @@
         }
       }
     },
-    "“%@”": {
-      "shouldTranslate": false
-    },
-    "%lld": {
-      "shouldTranslate": false
-    },
     "·": {
+      "shouldTranslate": false
+    },
+    "“%@”": {
       "shouldTranslate": false
     }
   },
