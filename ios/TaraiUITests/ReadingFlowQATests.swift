@@ -12,7 +12,7 @@ final class ReadingFlowQATests: XCTestCase {
 
     private func launch(language: String = "en", reset: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
-        var args = [String]()
+        var args = ["-demoMode", "-muteSounds"]
         if reset { args.append("-resetState") }
         let locale = language == "uk" ? "uk_UA" : "en_US"
         args += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]

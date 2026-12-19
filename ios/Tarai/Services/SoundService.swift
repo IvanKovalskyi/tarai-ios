@@ -10,6 +10,9 @@ final class SoundService {
     private var effectPlayer: AVAudioPlayer?
     private var musicPlayer: AVAudioPlayer?
 
+    /// UI tests pass -muteSounds so test runs on the Mac stay silent.
+    private let isMuted = ProcessInfo.processInfo.arguments.contains("-muteSounds")
+
     private init() {
         // Ambient sound: mixes with other audio and respects the silent switch.
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
@@ -18,7 +21,7 @@ final class SoundService {
     private var flipPlayer: AVAudioPlayer?
 
     func playShuffle(enabled: Bool) {
-        guard enabled, let player = makePlayer(named: "shuffle") else { return }
+        guard enabled, !isMuted, let player = makePlayer(named: "shuffle") else { return }
         effectPlayer = player
         player.volume = 0.6
         player.play()
@@ -27,7 +30,7 @@ final class SoundService {
     /// Plays when a card is turned face up. Flips can follow each other quickly, so the
     /// player is reused and restarted instead of stacking overlapping copies.
     func playFlip(enabled: Bool) {
-        guard enabled else { return }
+        guard enabled, !isMuted else { return }
         if flipPlayer == nil {
             flipPlayer = makePlayer(named: "flip")
             flipPlayer?.volume = 0.7
@@ -38,7 +41,7 @@ final class SoundService {
     }
 
     func setMusic(enabled: Bool) {
-        if enabled {
+        if enabled && !isMuted {
             if musicPlayer == nil {
                 musicPlayer = makePlayer(named: "ambient")
                 musicPlayer?.numberOfLoops = -1

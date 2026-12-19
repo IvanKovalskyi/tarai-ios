@@ -10,7 +10,7 @@ final class FirstReadingUITests: XCTestCase {
     @MainActor
     func testOnboardingLeadsToFreeReading() {
         let app = XCUIApplication()
-        app.launchArguments = ["-resetState", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["-resetState", "-demoMode", "-muteSounds", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
         app.buttons["Continue"].tap()

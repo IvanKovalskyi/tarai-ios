@@ -36,8 +36,37 @@ final class AppState {
         didSet { defaults.set(revealedCardOfDayDate, forKey: Keys.dayRevealed) }
     }
 
+    /// Test builds only: bumped by "Reset card of the day" to deal a different card of the day.
+    var cardOfDayTestReroll: Int {
+        didSet { defaults.set(cardOfDayTestReroll, forKey: Keys.cardOfDayTestReroll) }
+    }
+
+    /// Test builds only: turns today's card face down again and deals a different one.
+    func resetCardOfDayForTesting() {
+        revealedCardOfDayDate = nil
+        cardOfDayTestReroll += 1
+    }
+
     /// Set by onboarding so the home screen opens the first (free) reading straight away.
     var shouldOpenFirstReading = false
+
+    /// A reading whose cards are dealt but which isn't finished yet, so it survives the app
+    /// being closed. Cleared when it finishes or the user leaves it.
+    var pendingReading: PendingReading? {
+        didSet {
+            if let pendingReading, let data = try? JSONEncoder().encode(pendingReading) {
+                defaults.set(data, forKey: Keys.pendingReading)
+            } else {
+                defaults.removeObject(forKey: Keys.pendingReading)
+            }
+        }
+    }
+
+    /// The pending reading if it is recent enough to resume (the server remembers it for 24 hours).
+    func resumableReading(now: Date = .now) -> PendingReading? {
+        guard let pendingReading, now.timeIntervalSince(pendingReading.dealtAt) < PendingReading.maxAge else { return nil }
+        return pendingReading
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -58,6 +87,9 @@ final class AppState {
         musicEnabled = defaults.object(forKey: Keys.music) as? Bool ?? false
         dailyReminderEnabled = defaults.bool(forKey: Keys.reminder)
         revealedCardOfDayDate = defaults.object(forKey: Keys.dayRevealed) as? Date
+        cardOfDayTestReroll = defaults.integer(forKey: Keys.cardOfDayTestReroll)
+        pendingReading = defaults.data(forKey: Keys.pendingReading)
+            .flatMap { try? JSONDecoder().decode(PendingReading.self, from: $0) }
     }
 
     func isCardOfDayRevealed(on date: Date = .now, calendar: Calendar = .current) -> Bool {
@@ -82,5 +114,19 @@ final class AppState {
         static let music = "musicEnabled"
         static let reminder = "dailyReminderEnabled"
         static let dayRevealed = "revealedCardOfDayDate"
+        static let pendingReading = "pendingReading"
+        static let cardOfDayTestReroll = "cardOfDayTestReroll"
     }
+}
+
+/// What is needed to put an unfinished reading back on screen: the same cards, which ones are face up.
+struct PendingReading: Codable, Hashable, Sendable {
+    /// Matches how long the server lets the same reading through again without counting it.
+    static let maxAge: TimeInterval = 23 * 60 * 60
+
+    let spreadID: String
+    let question: String
+    let drawn: [DrawnCard]
+    var revealed: Set<Int>
+    let dealtAt: Date
 }

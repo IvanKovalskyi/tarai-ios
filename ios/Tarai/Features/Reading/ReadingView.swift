@@ -26,7 +26,12 @@ struct ReadingView: View {
         .navigationTitle(session?.spread.name.value() ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .task { await startIfNeeded() }
-        .onDisappear { session?.cancel() }
+        .onDisappear {
+            session?.cancel()
+            // Going back ends the reading on purpose. A closed or killed app never gets here,
+            // so that reading stays pending and is resumed on the next launch.
+            appState.pendingReading = nil
+        }
         .sheet(isPresented: $showPaywall) {
             PaywallView { showPaywall = false }
         }
@@ -87,6 +92,7 @@ struct ReadingView: View {
                 guard revealed else { return }
                 withAnimation(.easeInOut.delay(0.6)) { proxy.scrollTo("result", anchor: .top) }
             }
+            .onChange(of: session.revealed) { _, _ in rememberRevealed(session) }
             .onChange(of: session.phase) { _, phase in
                 handle(phase, session: session)
             }
@@ -149,6 +155,15 @@ struct ReadingView: View {
 
     private func startIfNeeded() async {
         guard session == nil, let spread = Deck.bundled.spread(id: request.spreadID) else { return }
+        if let pending = request.resume {
+            // Back after the app was closed: same cards, no shuffle. The server recognises the
+            // same request and doesn't count it again.
+            let resumed = ReadingSession(spread: spread, question: pending.question, drawn: pending.drawn,
+                                         revealed: pending.revealed)
+            session = resumed
+            resumed.begin(service: interpreter, appUserID: purchases.appUserID)
+            return
+        }
         let newSession = ReadingSession(spread: spread, question: request.question)
         session = newSession
         SoundService.shared.playShuffle(enabled: appState.soundEnabled)
@@ -156,16 +171,29 @@ struct ReadingView: View {
         withAnimation(.spring(response: 0.6, dampingFraction: 0.85)) {
             newSession.begin(service: interpreter, appUserID: purchases.appUserID)
         }
+        // The cards are dealt and the request is sent: the free reading counts from here, as on
+        // the server, and the reading is kept until it finishes.
+        if !purchases.isSubscribed { appState.hasUsedFreeReading = true }
+        appState.pendingReading = PendingReading(spreadID: spread.id, question: newSession.question,
+                                                 drawn: newSession.drawn, revealed: [], dealtAt: .now)
+    }
+
+    private func rememberRevealed(_ session: ReadingSession) {
+        guard var pending = appState.pendingReading, pending.drawn == session.drawn else { return }
+        pending.revealed = session.revealed
+        appState.pendingReading = pending
     }
 
     private func handle(_ phase: ReadingSession.Phase, session: ReadingSession) {
         switch phase {
         case .finished:
             if !purchases.isSubscribed { appState.hasUsedFreeReading = true }
+            appState.pendingReading = nil
             save(session)
         case .failed(.subscriptionRequired):
             // The server is the source of truth: the free reading is gone.
             appState.hasUsedFreeReading = true
+            appState.pendingReading = nil
         default:
             break
         }

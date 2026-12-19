@@ -14,6 +14,8 @@ struct ReadingRequest: Hashable {
     let id = UUID()
     let spreadID: String
     let question: String
+    /// Set when an unfinished reading is put back after the app was closed.
+    var resume: PendingReading? = nil
 }
 
 /// Home: the free card of the day and the button for a new reading.
@@ -58,6 +60,12 @@ struct HomeView: View {
             if appState.shouldOpenFirstReading {
                 appState.shouldOpenFirstReading = false
                 path.append(.newReading)
+            } else if path.isEmpty, let pending = appState.resumableReading() {
+                // The app was closed in the middle of a reading: open it where it was.
+                path.append(.reading(ReadingRequest(spreadID: pending.spreadID, question: pending.question,
+                                                    resume: pending)))
+            } else if appState.pendingReading != nil {
+                appState.pendingReading = nil
             }
         }
     }
@@ -101,7 +109,8 @@ struct CardOfTheDayView: View {
     @State private var flips = 0
 
     private var drawn: DrawnCard {
-        CardOfTheDay(deck: .bundled, installID: appState.installID).draw(on: .now)
+        CardOfTheDay(deck: .bundled, installID: appState.installID, testReroll: appState.cardOfDayTestReroll)
+            .draw(on: .now)
     }
 
     var body: some View {
@@ -144,6 +153,7 @@ struct CardOfTheDayView: View {
                 }
             }
             .onAppear { isFaceUp = appState.isCardOfDayRevealed() }
+            .onChange(of: appState.cardOfDayTestReroll) { _, _ in isFaceUp = appState.isCardOfDayRevealed() }
         }
     }
 

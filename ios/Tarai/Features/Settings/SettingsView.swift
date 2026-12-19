@@ -65,6 +65,7 @@ struct SettingsView: View {
                             .accessibilityLabel(Text("App user ID"))
                             .accessibilityValue(Text(verbatim: purchases.appUserID))
                         Button("Copy ID") { UIPasteboard.general.string = purchases.appUserID }
+                        Button("Reset card of the day") { appState.resetCardOfDayForTesting() }
                     } header: {
                         Text("Testing")
                     } footer: {

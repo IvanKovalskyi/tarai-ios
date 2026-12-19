@@ -32,11 +32,13 @@ final class ReadingSession {
 
     private var streamTask: Task<Void, Never>?
 
-    init(spread: Spread, question: String, deck: Deck = .bundled, drawn: [DrawnCard]? = nil) {
+    init(spread: Spread, question: String, deck: Deck = .bundled, drawn: [DrawnCard]? = nil,
+         revealed: Set<Int> = []) {
         self.spread = spread
         self.question = question
         self.deck = deck
         self.drawn = drawn ?? deck.draw(count: spread.cardCount)
+        self.revealed = revealed.filter { index in self.drawn.contains { $0.positionIndex == index } }
     }
 
     var allRevealed: Bool { revealed.count == drawn.count }
@@ -56,6 +58,7 @@ final class ReadingSession {
     func begin(service: InterpretationService, appUserID: String) {
         guard streamTask == nil else { return }
         phase = .revealing
+        updatePhaseAfterReveal()
         let request = InterpretationRequest(appUserID: appUserID, question: question, spread: spread,
                                             drawn: drawn, deck: deck)
         streamTask = Task { [weak self] in

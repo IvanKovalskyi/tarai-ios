@@ -15,9 +15,10 @@ struct AppConfig: Sendable {
 
     static let shared = AppConfig.load()
 
-    static func load(bundle: Bundle = .main) -> AppConfig {
+    static func load(bundle: Bundle = .main, arguments: [String] = ProcessInfo.processInfo.arguments) -> AppConfig {
         var values: [String: String] = [:]
-        if let url = bundle.url(forResource: "Config", withExtension: "plist"),
+        // UI tests pass -demoMode so they never reach the real server, even when Config.plist exists.
+        if !arguments.contains("-demoMode"), let url = bundle.url(forResource: "Config", withExtension: "plist"),
            let data = try? Data(contentsOf: url),
            let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] {
             for (key, value) in plist {

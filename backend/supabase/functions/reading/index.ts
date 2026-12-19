@@ -16,7 +16,7 @@
 import Anthropic from "npm:@anthropic-ai/sdk@1";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SYSTEM_PROMPT, userMessage, validate } from "./prompt.ts";
-import { devPremiumIDs } from "./access.ts";
+import { devPremiumIDs, requestHash } from "./access.ts";
 
 const MODEL = Deno.env.get("CLAUDE_MODEL") ?? "claude-haiku-5-5";
 const DAILY_LIMIT = Number(Deno.env.get("DAILY_LIMIT") ?? "10");
@@ -65,6 +65,8 @@ Deno.serve(async (req) => {
     p_user: request.appUserID,
     p_premium: premium,
     p_daily_limit: DAILY_LIMIT,
+    // Lets a reading resumed after an app restart through without counting it again.
+    p_request_hash: await requestHash(request),
   });
   if (error) {
     console.error("consume_reading failed", error.message);

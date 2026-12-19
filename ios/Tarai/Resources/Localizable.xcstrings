@@ -414,6 +414,16 @@
         }
       }
     },
+    "Reset card of the day": {
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скинути карту дня"
+          }
+        }
+      }
+    },
     "Reset test subscription": {
       "localizations": {
         "uk": {
