@@ -42,7 +42,7 @@ struct CardFace: View {
     let imageName: String
 
     var body: some View {
-        Image(imageName)
+        Image(decorative: imageName)
             .resizable()
             .aspectRatio(Theme.cardAspectRatio, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: Theme.cardCornerRadius))
