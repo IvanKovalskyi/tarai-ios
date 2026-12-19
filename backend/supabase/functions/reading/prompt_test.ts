@@ -1,5 +1,5 @@
 import { assert, assertEquals } from "jsr:@std/assert@1";
-import { userMessage, validate } from "./prompt.ts";
+import { SYSTEM_PROMPT, userMessage, validate } from "./prompt.ts";
 
 const valid = {
   appUserID: "user-1",
@@ -33,4 +33,10 @@ Deno.test("user message lists every card and the question", () => {
 Deno.test("no question is described explicitly", () => {
   const text = userMessage({ ...valid, question: "" });
   assert(text.includes("no question"));
+});
+
+Deno.test("the cards speak in the first person plural", () => {
+  assert(SYSTEM_PROMPT.includes('"we"'));
+  assert(SYSTEM_PROMPT.includes("ми не можемо тобі обіцяти"));
+  assert(!SYSTEM_PROMPT.includes("You are the reader"));
 });
