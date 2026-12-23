@@ -1,8 +1,8 @@
 # Tarai
 
-A native iOS tarot app with AI readings. Ask a question, pick a spread, turn the cards over one by one and get a reading of the whole spread written by Claude, streamed in as you watch.
+A native tarot app with AI readings for iOS and Android. Ask a question, pick a spread, turn the cards over one by one and get a reading of the whole spread written by Claude, streamed in as you watch.
 
-Built with SwiftUI (iOS 17+), SwiftData, RevenueCat and a single Supabase Edge Function.
+Built with SwiftUI (iOS 17+), SwiftData, RevenueCat and a single Supabase Edge Function. The Android app is Kotlin and Jetpack Compose, see [android/README.md](android/README.md).
 
 ## Features
 
@@ -34,6 +34,7 @@ ios/
     Resources/      deck.json, spreads.json, string catalog
   TaraiTests/       unit tests
   TaraiUITests/     UI test of the main flow
+android/            the same app in Kotlin + Jetpack Compose, see android/README.md
 backend/supabase/   edge function + migration
 content/            source of the card meanings (generates deck.json)
 docs/               privacy policy and terms (GitHub Pages)
