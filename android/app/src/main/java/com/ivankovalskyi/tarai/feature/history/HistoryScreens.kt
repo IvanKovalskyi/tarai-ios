@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -104,10 +105,12 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
 private fun HistoryRow(reading: SavedReading, modifier: Modifier, onOpen: () -> Unit, onDelete: () -> Unit) {
     val spread = LocalContainer.current.deck.spread(reading.spreadID)
     val deleteLabel = stringResource(R.string.delete_reading)
+    val swipe = rememberSwipeToDismissBoxState()
     SwipeToDismissBox(
-        rememberSwipeToDismissBoxState(),
+        swipe,
         backgroundContent = {
-            Box(
+            // Not at rest, or red would show through the rounded corners.
+            if (swipe.dismissDirection == SwipeToDismissBoxValue.EndToStart) Box(
                 Modifier.fillMaxSize().background(Theme.danger.copy(alpha = 0.8f), Theme.rowShape).padding(horizontal = 20.dp),
                 Alignment.CenterEnd,
             ) { Icon(painterResource(R.drawable.ic_delete), null, tint = Theme.night) }
@@ -124,7 +127,7 @@ private fun HistoryRow(reading: SavedReading, modifier: Modifier, onOpen: () -> 
                     // TalkBack can't swipe the row away.
                     customActions = listOf(CustomAccessibilityAction(deleteLabel) { onDelete(); true })
                 }
-                .background(Theme.midnight, Theme.rowShape)
+                .background(Theme.surface.compositeOver(Theme.midnight), Theme.rowShape) // opaque, hides the red below
                 .padding(12.dp),
             Arrangement.spacedBy(12.dp),
             Alignment.CenterVertically,

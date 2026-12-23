@@ -37,6 +37,7 @@ class CardImages(private val assets: AssetManager) {
     /** Safe to call from any thread; the reading screen warms its cards up while they are shuffled. */
     fun load(name: String): ImageBitmap = cache.get(name) ?: run {
         val bitmap = assets.open("cards/$name.jpg").use { BitmapFactory.decodeStream(it) }
+        bitmap.setHasMipMap(true) // small cards would look grainy without it
         bitmap.asImageBitmap().also { cache.put(name, it) }
     }
 

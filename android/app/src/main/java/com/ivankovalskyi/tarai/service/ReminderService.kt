@@ -33,8 +33,8 @@ object ReminderService {
 
     /**
      * Schedules the next 9:00. One alarm at a time: each one schedules the following day, which
-     * keeps the local time right across daylight saving changes. The system may deliver it a few
-     * minutes late; an exact alarm would need a special permission.
+     * keeps the local time right across daylight saving changes. The system may deliver it up to an
+     * hour late to save battery; an exact alarm would need a special permission.
      */
     fun schedule(context: Context) {
         alarms(context).setAndAllowWhileIdle(

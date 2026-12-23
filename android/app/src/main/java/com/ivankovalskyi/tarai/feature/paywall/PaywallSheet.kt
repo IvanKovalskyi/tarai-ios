@@ -10,12 +10,13 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -160,9 +161,10 @@ fun PaywallSheet(onDismiss: () -> Unit, onSubscribed: () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StarrySheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    // Read here: the sheet's own window doesn't get the status bar inset.
+    val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = Modifier.statusBarsPadding(),
         sheetState = rememberBottomSheetState(
             initialValue = SheetValue.Hidden,
             enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
@@ -171,7 +173,7 @@ private fun StarrySheet(onDismiss: () -> Unit, content: @Composable ColumnScope.
         dragHandle = null,
         contentWindowInsets = { WindowInsets(0) },
     ) {
-        StarfieldBackground { Column(content = content) }
+        StarfieldBackground { Column(Modifier.padding(top = statusBar), content = content) }
     }
 }
 
